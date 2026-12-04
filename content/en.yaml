@@ -1,0 +1,321 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# English texts for the site and the PDF resume. This is the reference file:
+# ru.yaml and sr.yaml must have the same keys and number of items (`npm run check`).
+# Placeholders and the site/cv syntax are described at the top of ru.yaml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── STATUS: where I live and what I'm looking for.
+status:
+  eyebrow: "// Novi Sad · open to work"
+  location: Novi Sad, Serbia
+  formats: on-site, hybrid or remote
+  seeking: I'm now based in Novi Sad and looking for a full-stack role
+
+languages:
+  - { name: Russian, level: native }
+  - { name: English, level: B2 (actively improving) }
+  - { name: Serbian, level: "A1, learning" }
+
+# ── EXPERIENCE: shared by the site and the PDF.
+experience:
+  company: { site: Mobile Operator, cv: "Mobile operator (telecom), Russia" }
+  role: { site: Software Engineer (1st category), cv: Software Engineer (1st category) }
+  description:
+    site: "Main developer of the corporate platform. Built and maintained corporate systems: from ground-up architecture to high-load services and legacy support."
+  projects:
+    - title: { site: Corporate Management Platform, cv: Corporate Management Platform — main developer }
+      bullets:
+        - site: Designed the full architecture from scratch (DB schema to UI/UX).
+          cv: Designed and built a corporate platform from scratch ({n.modules} modules, microservices), covering DB schema, backend and UI/UX.
+        - site: "Two-way SMS module: outbound + inbound processing ({n.smsOut}/{n.smsIn} daily)."
+          cv: Built a two-way SMS module processing {n.smsOut} outbound and {n.smsIn} inbound messages daily.
+        - site: "Request processing: {n.requests}/day with automatic routing and status tracking."
+          cv: Automated request routing and status tracking for {n.requests} customer requests per day.
+        - site: Auth across microservices; optimized queries across Oracle, PostgreSQL, MongoDB.
+          cv: Implemented authentication across microservices and optimized queries across Oracle, PostgreSQL and MongoDB.
+        - site: "Login service with Active Directory: role-based access and an audit log of user actions; input validation and clear error handling across the APIs."
+          cv: Built a login service with Active Directory, role-based access and an audit log of user actions; added input validation and clear error handling across the APIs.
+        - site: Complex SQL and PL/SQL blocks over large joined tables for search, batch updates, and reporting.
+          cv: Wrote complex SQL and PL/SQL for search, batch updates and reporting over large joined tables.
+        - site: Code review, technical documentation, and mentoring junior developers.
+          cv: Reviewed code, wrote documentation and mentored junior developers.
+        - site: Awarded a company certificate for implementing portal modules.
+          cv: Received a company award for implementing key platform modules.
+    - title: { site: CDR Streaming Parser, cv: CDR Streaming Parser }
+      bullets:
+        - Processes multi-million-row files one at a time with low, stable memory.
+        - Chunked reading to stream large files without full in-memory load.
+        - Batched PostgreSQL inserts sized to stay within the query parameter limit.
+    - title: { site: Mass SMS Management System, cv: Mass SMS Management System }
+      bullets:
+        - site: SPA with real-time campaign status via WebSockets.
+          cv: Built a SPA with real-time campaign status via WebSockets and an admin panel for monitoring and control.
+        - site: Admin panel for campaign monitoring and control.
+        - site: Multi-database sync with change detection (eventual consistency).
+          cv: Implemented multi-database sync with change detection (eventual consistency).
+    - title: Data Processing Microservices
+      bullets:
+        - site: Microservices for JSON, TXT, DOCX, Excel processing with task queues.
+          cv: Developed queue-based microservices for JSON, TXT, DOCX and Excel processing, document template generators and integration APIs.
+        - site: Document template generators and integration APIs.
+    - title: { site: DevOps & Infrastructure, cv: DevOps & Support }
+      bullets:
+        - site: Deployed and maintained apps in Docker (incl. production Docker/Nginx/Laravel).
+          cv: Deployed and maintained production services in Docker with Nginx reverse proxy; debugged production issues (TIME_WAIT, OPcache).
+        - site: Linux server administration and setup (CLI, service config, deployment).
+          cv: Maintained and refactored legacy systems (PHP/Laravel, C#, Vue.js), fixed critical bugs and vulnerabilities, added Jest unit tests.
+        - site: Nginx reverse proxy; debugged production issues (TIME_WAIT, OPcache).
+    - title: { site: Corporate Systems Support }
+      bullets:
+        - site: "New features and legacy maintenance (PHP, Laravel, C#, Vue.js): business logic, debugging, production fixes."
+        - site: Jest unit tests to prevent regressions.
+        - site: Ongoing support, legacy refactoring/migration, critical bug and vulnerability fixes.
+    - title: { site: "Marketing & Design (course project, Korean cosmetics store)", cv: Marketing & Design (course project) }
+      summary: { cv: Korean cosmetics store }
+      bullets:
+        - "Built a content strategy for the store's social media: content plan, formats and topics."
+        - Designed product cards, infographics and banners for skincare products in Adobe Photoshop.
+
+education:
+  - institution: V. Dahl State University
+    degree: { site: "Bachelor, Software Engineering", cv: "B.Sc., Software Engineering" }
+    credential: Bachelor's degree
+    period: { site: Sep 2022 – Jun 2024, cv: "2024" }
+    note: Correspondence program — classes on weekends
+  - institution: V. Dahl State University College
+    degree: { site: "Diploma in Programming, computer systems", cv: Diploma in Programming (with honors) }
+    credential: Diploma of secondary vocational education, with honors
+    period: { site: Sep 2018 – Jun 2022, cv: "2022" }
+    note: Got a job during my last year of college
+
+courses:
+  - text: Infrastructure Solutions for Programmers – Institute of Applied Automation and Programming, 2025
+  - text: Comprehensive Internet Marketing – Redford School, 2023
+    shortCv: false
+
+# ── PDF RESUME
+cv:
+  name: Elena Duka
+  title: Full-Stack Developer · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
+  location: "{status.location} · open to {status.formats} work"
+  fileName: { full: Elena_Duka_CV.pdf, short: Elena_Duka_CV_short.pdf }
+  present: Present
+  headings:
+    summary: SUMMARY
+    skills: SKILLS
+    experience: EXPERIENCE
+    education: EDUCATION
+    personalProjects: PERSONAL PROJECTS
+    languages: LANGUAGES
+    courses: Courses & certificates
+  summary: >-
+    Full-stack developer with {years} years of experience at a mobile operator. I was the main developer
+    of a corporate platform that company staff use every day: I designed the data model, built the APIs
+    in Node.js and NestJS and the interface in Next.js and React, and maintained it in production.
+    I build authentication and role-based access, validate input and handle errors carefully, work with
+    SQL and NoSQL databases, review code, write tests and keep documentation up to date. {status.seeking}.
+  skillGroups:
+    - { label: Languages & Frameworks, value: "TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, Vue.js" }
+    - { label: Databases, value: "PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis · Prisma, TypeORM, Mongoose" }
+    - { label: Messaging & Real-time, value: "RabbitMQ, WebSockets, background jobs, event-driven architecture" }
+    - { label: DevOps, value: "Docker, Nginx, Linux (Ubuntu, Debian), CI/CD (GitHub Actions, GitLab CI), Bash, AWS S3" }
+    - { label: Testing & Docs, value: "Jest, Swagger/OpenAPI" }
+    - { label: Design, value: "Adobe Photoshop, Krita, Figma (basic) · product cards & infographics, banners, landing pages, illustrations, presentations" }
+    - { label: Marketing (practice-based courses), value: "sales funnel, target audience analysis, content strategy" }
+    - { label: Also worked with, value: "PHP/Laravel, C#, React Native, Flutter/Dart, Python" }
+    - { label: Tools & AI, value: "Git · agentic AI tooling (Claude Code) for workflow automation and accelerated prototyping" }
+  personalProjects:
+    - title: LangLib – Language Learning Application
+      summary: A toolkit for learning foreign languages
+      bullets:
+        - "Designed the full architecture from scratch: database, API, UI."
+        - Redis for payment idempotency, cron flag management, and leaderboard infrastructure (sorted sets).
+        - RabbitMQ task queues for background data processing.
+        - Containerized all services with Docker for deployment and scaling.
+      techStack: "Tech stack: Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker"
+    - title: Visual Novel
+      summary: Game project
+      bullets:
+        - Deployed Qwen2.5-7B-Instruct locally via llama-server.
+        - The backend service calls llama-server's API to generate character dialogue and lines, giving each character its own personality and speech style without relying on external LLM APIs.
+      techStack: "Tech stack: NestJS, Node.js, llama-server, Docker"
+    - title: Language Quiz Flashcards
+      summary: Small pet project, local offline card storage
+      bullets: []
+      techStack: "Tech stack: React Native, SQLite, Android build via Android Studio"
+    - title: Mobile Photo Application
+      bullets:
+        - Flutter client with a photo editor and content recommendation feed; NestJS backend.
+        - Python microservice for image processing.
+        - Python content-moderation microservice (detects explicit content on upload).
+        - Node.js background worker for asynchronous processing.
+        - AWS S3 for cloud image storage.
+      techStack: "Tech stack: Flutter/Dart, NestJS, Node.js, Python, AWS S3, Docker"
+    - title: Telegram Bots
+      bullets:
+        - Built a dating bot with profile forms and matchmaking.
+        - Built a job-search bot.
+        - Implemented commands and user input handling.
+      techStack: "Tech stack: Node.js, Telegram Bot API"
+    - title: VK Chat Bot
+      bullets:
+        - Built a game bot with interactive features.
+        - Implemented a command system and game logic.
+        - Integrated with the VKontakte API for message handling.
+      techStack: "Tech stack: Node.js, VK API"
+    - title: Corporate Messenger with Task Management
+      status: Thesis project (university)
+      bullets:
+        - Built a full-stack app for internal corporate communication.
+        - Implemented authorization and user management.
+        - Built chat functionality and task assignment.
+        - Integrated a database for storing message and task history.
+      techStack: "Tech stack: NestJS, React, Redux, PostgreSQL"
+    - title: Jewelry Online Store
+      status: Thesis project (college)
+      bullets:
+        - Implemented user authorization and registration.
+        - Built a product catalog with categories and filters.
+        - Built a cart and checkout system.
+        - Integrated a database for managing products and orders.
+      techStack: "Tech stack: React, SQLite"
+  short:
+    personalHighlights:
+      - title: LangLib – language learning platform
+        note: "Full-stack platform for learning languages: payments, idempotency, similar-word search. Next.js, NestJS, MongoDB, Redis, RabbitMQ."
+      - title: Visual Novel
+        note: Game project with a local LLM (Qwen2.5-7B via llama-server) generating unique character dialogue.
+      - title: Mobile Photo Application
+        note: Flutter client with a photo editor, NestJS backend, Python services for image processing and content moderation.
+    personalOther: Also built language-quiz flashcards (React Native), Telegram bots (dating, job search), a VK game chat bot, and two thesis projects – a corporate messenger and a jewelry online store.
+
+# ── SITE
+site:
+  logo: { base: D., accent: Elena }
+  cvButtons: { full: CV.PDF ↓, short: CV short ↓ }
+  nav:
+    about: about
+    work: work
+    gallery: gallery
+    experience: experience
+    skills: stack
+    contact: contact
+  hero:
+    titleWhite: full stack
+    titlePink: development
+    subtitle: "Hi, I'm Elena. I'm {age}. I've been building scalable web applications for {yearsText} now. I specialize in high-load data processing, API optimization, and modular systems for business process automation; I'm hands-on with DevOps: I deploy and debug my own services in production. How did that happen? In my second year of college I applied for a developer job at a local mobile operator, and they hired me. That's basically it c:"
+    ctaPrimary: my projects →
+    sticker1: always shipping
+    sticker2: RUN IT
+  skillsStickerText: + love figuring out new things ♥
+  liveStickerText: + live example, not a screenshot ♥
+  projectsSectionTitle: projects
+  codeOnGithubText: Full code lives in the GitHub repo.
+  seeGalleryText: Project screenshots are in the gallery below ↓
+  gallery:
+    sectionTitle: gallery
+    subtitle: the visual side of these projects — real UI screenshots.
+    captions:
+      - Language Library — landing page
+      - LangLib — practice modes
+      - LangLib — crossword
+      - LangLib — word search & analogs
+      - NPC Dialogue — visual novel
+      - Photo moderation — blocked content
+      - Flashcards — study card
+      - My City — sign in screen
+  projects:
+    langLib:
+      tabLabel: LangLib
+      status: final development stage · personal project
+      title: LangLib — language learning platform
+      description: "A language-learning platform: payments, operation idempotency, word-analog search, practice modes. In the final stretch of development — launching it soon."
+    flashcards:
+      tabLabel: Flashcards
+      status: personal project
+      title: Flashcards — spaced repetition
+      description: A React Native mobile app for memorizing words with spaced repetition — cards and progress are stored locally on the device.
+    cdrParser:
+      tabLabel: CDR Parser
+      status: highload · commercial project
+      title: CDR Streaming Parser
+      description: "Multi-million-record call log files can't be loaded into memory whole: I read them in chunks through a stream, queue them, and write to the database in batches."
+    moderation:
+      tabLabel: Photo Moderation
+      status: in development · personal project
+      title: NSFW upload moderation
+      description: A Python microservice screens every uploaded photo before it reaches S3 (part of a cross-platform app with a Flutter photo editor and a NestJS backend).
+    sticker:
+      tabLabel: Sticky note
+      status: meta
+      title: The sticky note
+      description: "That exact pink sticky note you see on this site c:"
+      cssComment: /* tape strip on top */
+      htmlComment: "&lt;!-- plain html --&gt;"
+      reactComment: // usage
+    catRunner:
+      tabLabel: Cat Runner
+      status: mini game
+      title: The cat that runs
+      description: "If you're tired of reading text, take a break with the cat (inspired by that famous dinosaur :D)"
+    memoryGame:
+      tabLabel: Memory
+      status: mini game
+      title: Find the matching cats
+      description: "Find all the matching cats c:"
+    whackAMole:
+      tabLabel: Cat In A Box
+      status: mini game
+      title: Catch the cat
+      description: A cat pops out of a random box. Click it before it hides.
+  skillsSectionTitle: my stack
+  skillGroupLabels:
+    backend: backend
+    frontend: frontend
+    mobile: mobile
+    data: data & queues
+    devops: devops & tools
+    design: design
+  experienceSectionTitle: experience
+  present: present
+  aboutSectionTitle: about me
+  aboutText: "I'm interested in complex systems and architecture. {status.seeking} — {status.formats}. In my free time I run a few pet projects."
+  aboutFacts:
+    - { icon: bolt, text: "{yearsText} in commercial development" }
+    - { icon: network, text: highload and distributed systems }
+    - { icon: award, text: company certificate for implementing corporate portal modules }
+    - { icon: clipboard, text: "PM duties: write specs, scope tasks for the team, speak the same language as marketing" }
+    - { icon: trending, text: "marketing (practice-based courses): sales funnel, target audience analysis, content strategy" }
+    - { icon: bot, text: use Claude Code for routine tasks }
+    - { icon: globe, text: "languages: {languages}" }
+  personalFacts:
+    - { icon: berry, text: love strawberries }
+    - { icon: palette, text: "favorite colors: wine red, pink, black, and a bunch of others" }
+    - { icon: cat, text: have a cat named Persik }
+    - { icon: plane, text: love to travel }
+    - { icon: car, text: "have a driver's license, know how to drive" }
+    - { icon: sparkle, text: "into anime, manga, books, drawing, dancing, sports" }
+  educationSectionTitle: education
+  coursesLabel: courses & certificates
+  footer:
+    headingBefore: ready to join
+    headingAfter: "your "
+    headingHighlight: team
+    location: "{status.location} · {status.formats}"
+    stickyLine1: would love
+    stickyLine2: to hear from you
+  footerBottom: © 2026 made with love
+  common: { scoreLabel: score, bestLabel: best }
+  runner:
+    startHint: space or tap to jump
+    gameOverText: crashed!
+    restartHint: space to restart
+  memory:
+    movesLabel: moves
+    winText: all pairs found!
+    playAgainHint: tap a card to play again
+  whack:
+    startHint: tap to start
+    timeLabel: time
+    gameOverText: time's up!
+    restartHint: tap to restart

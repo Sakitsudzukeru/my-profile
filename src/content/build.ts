@@ -1,164 +1,114 @@
-import type { Locale, SiteContent } from './types'
-import { dictionaries } from './dictionaries'
-import * as shared from './shared'
+import type { Locale, ShowcaseProject, SiteContent } from './types'
+import type { LocaleData, ProfileData, ShowcaseKey, SkillGroupKey } from './schema'
+import { cvPath, resolveContent } from './resolve'
+import * as code from './shared'
+import profileYaml from '../../content/profile.yaml'
+import ruYaml from '../../content/ru.yaml'
+import enYaml from '../../content/en.yaml'
+import srYaml from '../../content/sr.yaml'
+
+// The Vite content plugin validates these files before they get here.
+const profile = profileYaml as ProfileData
+const locales = { en: enYaml, sr: srYaml, ru: ruYaml } as Record<Locale, LocaleData>
+
+const base = import.meta.env.BASE_URL
+const SKILL_GROUPS: SkillGroupKey[] = ['backend', 'frontend', 'mobile', 'data', 'devops', 'design']
 
 export function buildContent(locale: Locale): SiteContent {
-  const dict = dictionaries[locale]
+  const resolved = resolveContent(profile, locales[locale], locale)
+  const t = resolved.texts.site
+  const { contacts } = profile
 
-  const navLinks = [
-    { href: '#about', label: dict.nav.about },
-    { href: '#work', label: dict.nav.work },
-    { href: '#gallery', label: dict.nav.gallery },
-    { href: '#experience', label: dict.nav.experience },
-    { href: '#skills', label: dict.nav.skills },
-    { href: '#contact', label: dict.nav.contact },
-  ]
+  const showcase = (key: ShowcaseKey, id: string, extra: Partial<ShowcaseProject> = {}): ShowcaseProject => ({
+    id,
+    tabLabel: t.projects[key].tabLabel,
+    status: t.projects[key].status,
+    title: t.projects[key].title,
+    description: t.projects[key].description,
+    stack: profile.projects[key].stack,
+    githubUrl: profile.projects[key].github,
+    ...extra,
+  })
 
   return {
-    navLinks,
-    socialLinks: shared.socialLinks,
-    logo: shared.logo,
-    cvButtonLabel: shared.cvButtonLabel,
-    cvShortButtonLabel: shared.cvShortButtonLabel,
-    hero: {
-      eyebrow: dict.hero.eyebrow,
-      titleWhite: dict.hero.titleWhite,
-      titlePink: dict.hero.titlePink,
-      subtitle: dict.hero.subtitle,
-      ctaPrimary: dict.hero.ctaPrimary,
-      sticker1: dict.hero.sticker1,
-      sticker2: dict.hero.sticker2,
-    },
-    skillsStickerText: dict.skillsStickerText,
-    liveStickerText: dict.liveStickerText,
-    projectsSectionTitle: dict.projectsSectionTitle,
-    codeOnGithubText: dict.codeOnGithubText,
-    seeGalleryText: dict.seeGalleryText,
+    navLinks: [
+      { href: '#about', label: t.nav.about },
+      { href: '#work', label: t.nav.work },
+      { href: '#gallery', label: t.nav.gallery },
+      { href: '#experience', label: t.nav.experience },
+      { href: '#skills', label: t.nav.skills },
+      { href: '#contact', label: t.nav.contact },
+    ],
+    socialLinks: [
+      { id: 'github', title: 'GitHub', href: contacts.github },
+      { id: 'instagram', title: 'Instagram', href: contacts.instagram },
+      { id: 'linkedin', title: 'LinkedIn', href: contacts.linkedin },
+      { id: 'email', title: 'Email', href: `mailto:${contacts.email}` },
+    ],
+    logo: t.logo,
+    cvLinks: (['short', 'full'] as const).map((kind) => ({
+      kind,
+      label: t.cvButtons[kind],
+      href: `${base}${cvPath(locale, kind)}`,
+      download: resolved.cv[kind].fileName,
+    })),
+    hero: { eyebrow: resolved.texts.status.eyebrow, ...t.hero },
+    skillsStickerText: t.skillsStickerText,
+    liveStickerText: t.liveStickerText,
+    projectsSectionTitle: t.projectsSectionTitle,
+    codeOnGithubText: t.codeOnGithubText,
+    seeGalleryText: t.seeGalleryText,
     gallery: {
-      sectionTitle: dict.gallery.sectionTitle,
-      subtitle: dict.gallery.subtitle,
-      items: shared.galleryAssets.map((asset, i) => ({ ...asset, caption: dict.gallery.captions[i] })),
+      sectionTitle: t.gallery.sectionTitle,
+      subtitle: t.gallery.subtitle,
+      items: profile.gallery.map((file, i) => ({ image: `${base}${file}`, caption: t.gallery.captions[i] })),
     },
     showcaseProjects: [
-      {
-        id: 'langlib',
-        tabLabel: dict.projects.langLib.tabLabel,
-        status: dict.projects.langLib.status,
-        title: dict.projects.langLib.title,
-        description: dict.projects.langLib.description,
-        stack: shared.projectStack.langLib,
-      },
-      {
-        id: 'flashcards',
-        tabLabel: dict.projects.flashcards.tabLabel,
-        status: dict.projects.flashcards.status,
-        title: dict.projects.flashcards.title,
-        description: dict.projects.flashcards.description,
-        stack: shared.projectStack.flashcards,
-        githubUrl: 'https://github.com/Sakitsudzukeru/flashcards',
-      },
-      {
-        id: 'cdr-parser',
-        tabLabel: dict.projects.cdrParser.tabLabel,
-        status: dict.projects.cdrParser.status,
-        title: dict.projects.cdrParser.title,
-        description: dict.projects.cdrParser.description,
-        stack: shared.projectStack.cdrParser,
-        githubUrl: 'https://github.com/Sakitsudzukeru/parser',
-      },
-      {
-        id: 'moderation',
-        tabLabel: dict.projects.moderation.tabLabel,
-        status: dict.projects.moderation.status,
-        title: dict.projects.moderation.title,
-        description: dict.projects.moderation.description,
-        stack: shared.projectStack.moderation,
-        githubUrl: 'https://github.com/Sakitsudzukeru/image-moderation-service',
-      },
-      {
-        id: 'sticker',
-        tabLabel: dict.projects.sticker.tabLabel,
-        status: dict.projects.sticker.status,
-        title: dict.projects.sticker.title,
-        description: dict.projects.sticker.description,
-        stack: shared.projectStack.sticker,
-        githubUrl: 'https://github.com/Sakitsudzukeru/my-profile/blob/main/src/components/StickyNote.vue',
+      showcase('langLib', 'langlib'),
+      showcase('flashcards', 'flashcards'),
+      showcase('cdrParser', 'cdr-parser'),
+      showcase('moderation', 'moderation'),
+      showcase('sticker', 'sticker', {
         code: {
           kind: 'tabs',
           tabs: [
-            { label: 'CSS', html: shared.buildStickerCssTab(dict.projects.sticker.cssComment) },
-            { label: 'HTML', html: shared.buildStickerHtmlTab(dict.projects.sticker.htmlComment, dict.skillsStickerText) },
-            { label: 'React', html: shared.buildStickerReactTab(dict.projects.sticker.reactComment, dict.skillsStickerText) },
+            { label: 'CSS', html: code.buildStickerCssTab(t.projects.sticker.cssComment) },
+            { label: 'HTML', html: code.buildStickerHtmlTab(t.projects.sticker.htmlComment, t.skillsStickerText) },
+            { label: 'React', html: code.buildStickerReactTab(t.projects.sticker.reactComment, t.skillsStickerText) },
           ],
         },
-        result: { kind: 'live', text: dict.liveStickerText },
-      },
-      {
-        id: 'cat-runner',
-        tabLabel: dict.projects.catRunner.tabLabel,
-        status: dict.projects.catRunner.status,
-        title: dict.projects.catRunner.title,
-        description: dict.projects.catRunner.description,
-        stack: shared.projectStack.catRunner,
-        githubUrl: 'https://github.com/Sakitsudzukeru/my-profile/blob/main/src/components/game/CatRunnerGame.vue',
-        code: { kind: 'single', filename: shared.catRunnerFilename, html: shared.catRunnerCode },
+        result: { kind: 'live', text: t.liveStickerText },
+      }),
+      showcase('catRunner', 'cat-runner', {
+        code: { kind: 'single', filename: code.catRunnerFilename, html: code.catRunnerCode },
         result: { kind: 'game' },
-      },
-      {
-        id: 'memory-game',
-        tabLabel: dict.projects.memoryGame.tabLabel,
-        status: dict.projects.memoryGame.status,
-        title: dict.projects.memoryGame.title,
-        description: dict.projects.memoryGame.description,
-        stack: shared.projectStack.memoryGame,
-        githubUrl: 'https://github.com/Sakitsudzukeru/my-profile/blob/main/src/components/game/MemoryGame.vue',
-        code: { kind: 'single', filename: shared.memoryGameFilename, html: shared.memoryGameCode },
+      }),
+      showcase('memoryGame', 'memory-game', {
+        code: { kind: 'single', filename: code.memoryGameFilename, html: code.memoryGameCode },
         result: { kind: 'memory' },
-      },
-      {
-        id: 'whack-a-mole',
-        tabLabel: dict.projects.whackAMole.tabLabel,
-        status: dict.projects.whackAMole.status,
-        title: dict.projects.whackAMole.title,
-        description: dict.projects.whackAMole.description,
-        stack: shared.projectStack.whackAMole,
-        githubUrl: 'https://github.com/Sakitsudzukeru/my-profile/blob/main/src/components/game/WhackAMole.vue',
-        code: { kind: 'single', filename: shared.whackAMoleFilename, html: shared.whackAMoleCode },
+      }),
+      showcase('whackAMole', 'whack-a-mole', {
+        code: { kind: 'single', filename: code.whackAMoleFilename, html: code.whackAMoleCode },
         result: { kind: 'whack' },
-      },
+      }),
     ],
-    skillsSectionTitle: dict.skillsSectionTitle,
-    skillGroups: [
-      { label: dict.skillGroupLabels.backend, tiles: shared.skillTilesByGroup.backend },
-      { label: dict.skillGroupLabels.frontend, tiles: shared.skillTilesByGroup.frontend },
-      { label: dict.skillGroupLabels.mobile, tiles: shared.skillTilesByGroup.mobile },
-      { label: dict.skillGroupLabels.data, tiles: shared.skillTilesByGroup.data },
-      { label: dict.skillGroupLabels.devops, tiles: shared.skillTilesByGroup.devops },
-      { label: dict.skillGroupLabels.design, tiles: shared.skillTilesByGroup.design },
-    ],
-    experienceSectionTitle: dict.experienceSectionTitle,
-    timeline: dict.timeline,
-    aboutSectionTitle: dict.aboutSectionTitle,
-    aboutText: dict.aboutText,
-    aboutFacts: dict.aboutFacts,
-    personalFacts: dict.personalFacts,
-    educationSectionTitle: dict.educationSectionTitle,
-    education: dict.education,
-    coursesLabel: dict.coursesLabel,
-    courses: dict.courses,
-    footer: {
-      headingBefore: dict.footer.headingBefore,
-      headingAfter: dict.footer.headingAfter,
-      headingHighlight: dict.footer.headingHighlight,
-      email: shared.footerEmail,
-      location: dict.footer.location,
-      stickyLine1: dict.footer.stickyLine1,
-      stickyLine2: dict.footer.stickyLine2,
-    },
-    footerBottom: dict.footerBottom,
-    common: dict.common,
-    runner: dict.runner,
-    memory: dict.memory,
-    whack: dict.whack,
+    skillsSectionTitle: t.skillsSectionTitle,
+    skillGroups: SKILL_GROUPS.map((key) => ({ label: t.skillGroupLabels[key], tiles: profile.skillTiles[key] })),
+    experienceSectionTitle: t.experienceSectionTitle,
+    timeline: resolved.timeline,
+    aboutSectionTitle: t.aboutSectionTitle,
+    aboutText: t.aboutText,
+    aboutFacts: t.aboutFacts,
+    personalFacts: t.personalFacts,
+    educationSectionTitle: t.educationSectionTitle,
+    education: resolved.education,
+    coursesLabel: t.coursesLabel,
+    courses: resolved.courses,
+    footer: { ...t.footer, email: contacts.email },
+    footerBottom: t.footerBottom,
+    common: t.common,
+    runner: t.runner,
+    memory: t.memory,
+    whack: t.whack,
   }
 }

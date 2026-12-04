@@ -6,6 +6,8 @@ import GallerySection from './components/GallerySection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import AppFooter from './components/AppFooter.vue'
+import SnowLayer from './components/SnowLayer.vue'
+import { isWinter } from './content/season'
 </script>
 
 <template>
@@ -16,4 +18,5 @@ import AppFooter from './components/AppFooter.vue'
   <SkillsSection />
   <ExperienceSection />
   <AppFooter />
+  <SnowLayer v-if="isWinter" />
 </template>

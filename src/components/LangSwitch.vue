@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { useContent } from '../content/useContent'
-import type { Locale } from '../content/types'
+import { LOCALES } from '../content/types'
 
 const { locale, setLocale } = useContent()
 
-const locales: Locale[] = ['ru', 'en']
 </script>
 
 <template>
   <div class="lang-switch">
     <button
-      v-for="l in locales"
+      v-for="l in LOCALES"
       :key="l"
       class="lang-btn"
       :class="{ active: locale === l }"

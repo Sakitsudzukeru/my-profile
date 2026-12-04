@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useContent } from '../../content/useContent'
 import GameOverlay from './GameOverlay.vue'
 import GameStatRow from './GameStatRow.vue'
+import { isWinter } from '../../content/season'
+import { santaHatSvg } from '../icons/santaHat'
 
 const { content } = useContent()
 
@@ -58,6 +60,8 @@ let resizeObserver: ResizeObserver | null = null
 
 const CAT_HEAD_PATH = 'M14 30 Q10 10 22 8 L20 2 L28 8 Q32 6 36 8 L44 2 L42 8 Q54 10 50 30 Q50 40 32 40 Q14 40 14 30Z'
 const CAT_TAIL_PATH = 'M50 28 Q62 20 60 34 Q56 38 48 34Z'
+const HAT_EXTRA = isWinter ? 14 : 0 // viewBox units above the head (cat is 50 tall)
+const HAT_PX = (CAT_HEIGHT * HAT_EXTRA) / 50
 
 function loadSvgImage(svg: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -69,11 +73,14 @@ function loadSvgImage(svg: string): Promise<HTMLImageElement> {
 }
 
 async function loadSprites() {
-  const catSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="50" viewBox="0 0 64 50">
+  // In winter the sprite grows upwards by HAT_EXTRA viewBox units to fit the Santa hat.
+  const top = -HAT_EXTRA
+  const catSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="${50 + HAT_EXTRA}" viewBox="0 ${top} 64 ${50 + HAT_EXTRA}">
     <path d="${CAT_HEAD_PATH}" fill="#f5ebec"/>
     <circle cx="24" cy="24" r="2.4" fill="#150609"/>
     <circle cx="40" cy="24" r="2.4" fill="#150609"/>
     <path d="${CAT_TAIL_PATH}" fill="#f5ebec"/>
+    ${isWinter ? santaHatSvg() : ''}
   </svg>`
   const ballSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
     <circle cx="11" cy="11" r="9" fill="#cba36a"/>
@@ -208,7 +215,7 @@ function draw() {
     ctx.translate(cx, cy)
     ctx.scale(-1, squash)
     ctx.translate(-cx, -cy)
-    ctx.drawImage(catImage, CAT_X, catY, CAT_WIDTH, CAT_HEIGHT)
+    ctx.drawImage(catImage, CAT_X, catY - HAT_PX, CAT_WIDTH, CAT_HEIGHT + HAT_PX)
     ctx.restore()
 
     for (const obstacle of obstacles) {

@@ -3,9 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useContent } from '../content/useContent'
 import SocialIcon from './icons/SocialIcon.vue'
 import LangSwitch from './LangSwitch.vue'
-import { downloadResumePdf, downloadShortResumePdf } from '../resume/generateResumePdf'
 
-const { content, locale } = useContent()
+const { content } = useContent()
 
 const activeHref = ref('')
 let observer: IntersectionObserver | null = null
@@ -59,8 +58,14 @@ onBeforeUnmount(() => observer?.disconnect())
         </a>
       </div>
       <div class="cv-group">
-        <a class="cv-btn ghost" href="#" @click.prevent="downloadShortResumePdf(locale)">{{ content.cvShortButtonLabel }}</a>
-        <a class="cv-btn" href="#" @click.prevent="downloadResumePdf(locale)">{{ content.cvButtonLabel }}</a>
+        <a
+          v-for="cv in content.cvLinks"
+          :key="cv.kind"
+          class="cv-btn"
+          :class="{ ghost: cv.kind === 'short' }"
+          :href="cv.href"
+          :download="cv.download"
+        >{{ cv.label }}</a>
       </div>
     </div>
   </nav>
@@ -88,7 +93,8 @@ nav {
   background: linear-gradient(90deg, var(--rose-glow), var(--rose));
   border-radius: 999px;
 }
-.nav-right { display: flex; align-items: center; gap: 0.6rem; }
+/* wrap instead of overflowing: on very narrow phones the CV buttons drop to their own row */
+.nav-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; min-width: 0; }
 .icon-group, .cv-group { display: flex; align-items: center; gap: 0.6rem; }
 .icon-btn {
   width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center;

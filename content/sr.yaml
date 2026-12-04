@@ -1,0 +1,321 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Srpski tekstovi (latinica) za sajt i PDF CV. Struktura mora da prati en.yaml
+# (isti ključevi, isti broj stavki) — `npm run check` to proverava.
+# Zamene ({years}, {status.…} itd.) i sintaksa site/cv opisane su na vrhu ru.yaml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── STATUS: gde živim i šta tražim.
+status:
+  eyebrow: "// Novi Sad · otvorena za posao"
+  location: Novi Sad, Srbija
+  formats: u kancelariji, hibridno ili na daljinu
+  seeking: Sada živim u Novom Sadu i tražim posao kao full-stack programerka
+
+languages:
+  - { name: ruski, level: maternji }
+  - { name: engleski, level: B2 (aktivno usavršavam) }
+  - { name: srpski, level: "A1, učim" }
+
+# ── ISKUSTVO: zajedničko za sajt i PDF.
+experience:
+  company: { site: Mobilni operater, cv: "Mobilni operater (telekom), Rusija" }
+  role: { site: Softverski inženjer (1. kategorija), cv: Softverski inženjer (1. kategorija) }
+  description:
+    site: "Glavna programerka korporativne platforme. Razvijala sam i održavala korporativne sisteme: od arhitekture od nule do servisa pod velikim opterećenjem i podrške za legacy sisteme."
+  projects:
+    - title: { site: Korporativna platforma za upravljanje, cv: Korporativna platforma za upravljanje — glavna programerka }
+      bullets:
+        - site: Projektovala sam kompletnu arhitekturu od nule (od šeme baze do UI/UX).
+          cv: "Projektovala sam i razvila korporativnu platformu od nule ({n.modules} modula, mikroservisi): od šeme baze podataka do bekenda i UI/UX."
+        - site: "Modul za dvosmerne SMS poruke: odlazna obaveštenja + obrada dolaznih ({n.smsOut}/{n.smsIn} dnevno)."
+          cv: Razvila sam modul za dvosmerne SMS poruke koji obrađuje {n.smsOut} odlaznih i {n.smsIn} dolaznih poruka dnevno.
+        - site: "Obrada zahteva: {n.requests}/dan sa automatskim rutiranjem i praćenjem statusa."
+          cv: Automatizovala sam rutiranje i praćenje statusa za {n.requests} zahteva klijenata dnevno.
+        - site: Autorizacija između mikroservisa; optimizacija upita u Oracle, PostgreSQL i MongoDB.
+          cv: Implementirala sam autorizaciju između mikroservisa i optimizovala upite u Oracle, PostgreSQL i MongoDB.
+        - site: "Servis za prijavu preko Active Directory: pristup zasnovan na ulogama i dnevnik aktivnosti korisnika; validacija ulaznih podataka i jasna obrada grešaka u svim API-jima."
+          cv: Razvila sam servis za prijavu preko Active Directory sa pristupom zasnovanim na ulogama i dnevnikom aktivnosti korisnika; dodala sam validaciju ulaznih podataka i jasnu obradu grešaka u svim API-jima.
+        - site: Složeni SQL i PL/SQL blokovi nad velikim povezanim tabelama za pretragu, grupna ažuriranja i izveštaje.
+          cv: Pisala sam složene SQL upite i PL/SQL blokove za pretragu, grupna ažuriranja i izveštaje nad velikim povezanim tabelama.
+        - site: Code review, tehnička dokumentacija i mentorstvo mlađim programerima.
+          cv: Radila sam code review, pisala dokumentaciju i bila mentorka mlađim programerima.
+        - site: Dobila sam priznanje kompanije za implementaciju modula portala.
+          cv: Dobila sam nagradu kompanije za uvođenje ključnih modula platforme.
+    - title: { site: CDR Streaming Parser, cv: CDR Streaming Parser }
+      bullets:
+        - Obrađuje fajlove sa milionima redova jedan po jedan, uz nisku i stabilnu potrošnju memorije.
+        - Čitanje u delovima (chunked) za obradu velikih fajlova bez učitavanja celog fajla u memoriju.
+        - Grupni (batched) upisi u PostgreSQL, sa veličinom paketa u okviru ograničenja broja parametara upita.
+    - title: { site: Sistem za masovne SMS kampanje, cv: Sistem za upravljanje masovnim SMS kampanjama }
+      bullets:
+        - site: SPA sa praćenjem statusa kampanja u realnom vremenu preko WebSockets.
+          cv: Razvila sam SPA sa statusom kampanja u realnom vremenu preko WebSockets i admin panel za praćenje i upravljanje.
+        - site: Admin panel za praćenje i upravljanje kampanjama.
+        - site: Modul za sinhronizaciju više baza podataka sa detekcijom promena (eventual consistency).
+          cv: Implementirala sam sinhronizaciju više baza podataka sa praćenjem promena (eventual consistency).
+    - title: Mikroservisi za obradu podataka
+      bullets:
+        - site: Mikroservisi za obradu JSON, TXT, DOCX i Excel fajlova sa redovima zadataka.
+          cv: Razvila sam mikroservise zasnovane na redovima za obradu JSON, TXT, DOCX i Excel fajlova, generatore dokumenata po šablonima i integracione API-je.
+        - site: Generatori dokumenata po šablonima i integracioni API-ji.
+    - title: { site: DevOps i infrastruktura, cv: DevOps i podrška }
+      bullets:
+        - site: Deploy i održavanje aplikacija u Dockeru (uključujući produkcijski Docker/Nginx/Laravel).
+          cv: Postavljala sam i održavala produkcijske servise u Dockeru sa Nginx reverse proxy-jem; rešavala sam probleme u produkciji (TIME_WAIT, OPcache).
+        - site: Administracija Linux servera (CLI, podešavanje servisa, deploy).
+          cv: Održavala sam i refaktorisala legacy sisteme (PHP/Laravel, C#, Vue.js), ispravljala kritične greške i ranjivosti, pisala Jest unit testove.
+        - site: Nginx kao reverse proxy; otklanjanje incidenata u produkciji (TIME_WAIT, OPcache).
+    - title: { site: Podrška korporativnim sistemima }
+      bullets:
+        - site: "Nove funkcionalnosti + održavanje legacy koda (PHP, Laravel, C#, Vue.js): poslovna logika, debagovanje, ispravke u produkciji."
+        - site: Jest testovi za sprečavanje regresija.
+        - site: Stalna podrška produkcijskim sistemima, refaktorisanje i migracija legacy koda, otklanjanje kritičnih grešaka i ranjivosti.
+    - title: { site: "Marketing i dizajn (projekat sa kursa, prodavnica korejske kozmetike)", cv: Marketing i dizajn (projekat sa kursa) }
+      summary: { cv: Prodavnica korejske kozmetike }
+      bullets:
+        - "Osmislila sam strategiju sadržaja za društvene mreže prodavnice: plan sadržaja, formate i teme."
+        - Dizajnirala sam kartice proizvoda, infografike i banere za kozmetiku za negu kože u Adobe Photoshopu.
+
+education:
+  - institution: Državni univerzitet „V. Dalj“
+    degree: { site: "Osnovne studije, softversko inženjerstvo", cv: "Osnovne studije (B.Sc.), softversko inženjerstvo" }
+    credential: Diploma osnovnih studija
+    period: { site: sep. 2022 — jun 2024, cv: "2024" }
+    note: Vanredne studije — nastava vikendom
+  - institution: Koledž Državnog univerziteta „V. Dalj“
+    degree: { site: "Tehničar-programer, programiranje računarskih sistema", cv: Tehničar-programer (diploma sa odlikom) }
+    credential: Diploma srednjeg stručnog obrazovanja sa odlikom
+    period: { site: sep. 2018 — jun 2022, cv: "2022" }
+    note: Zaposlila sam se na poslednjoj godini koledža
+
+courses:
+  - text: Infrastructure Solutions for Programmers – Institut za primenjenu automatizaciju i programiranje, 2025
+  - text: Kompleksni internet marketing – Redford School, 2023
+    shortCv: false
+
+# ── PDF CV
+cv:
+  name: Elena Duka
+  title: Full-Stack programerka · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
+  location: "{status.location} · {status.formats}"
+  fileName: { full: Elena_Duka_CV_sr.pdf, short: Elena_Duka_CV_kratko_sr.pdf }
+  present: danas
+  headings:
+    summary: O MENI
+    skills: VEŠTINE
+    experience: RADNO ISKUSTVO
+    education: OBRAZOVANJE
+    personalProjects: LIČNI PROJEKTI
+    languages: JEZICI
+    courses: Kursevi i sertifikati
+  summary: >-
+    Full-stack programerka sa {yearsText} iskustva u mobilnom operateru. Bila sam glavna programerka
+    korporativne platforme koju zaposleni u kompaniji koriste svakog dana: projektovala sam model podataka,
+    napravila API u Node.js i NestJS i interfejs u Next.js i React, i održavala platformu u produkciji.
+    Radim autentifikaciju i pristup zasnovan na ulogama, pažljivo validiram ulazne podatke i obrađujem greške,
+    radim sa SQL i NoSQL bazama, radim code review, pišem testove i održavam dokumentaciju ažurnom. {status.seeking}.
+  skillGroups:
+    - { label: Jezici i frejmvorci, value: "TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, Vue.js" }
+    - { label: Baze podataka, value: "PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis · Prisma, TypeORM, Mongoose" }
+    - { label: Razmena poruka i real-time, value: "RabbitMQ, WebSockets, pozadinski zadaci, event-driven arhitektura" }
+    - { label: DevOps, value: "Docker, Nginx, Linux (Ubuntu, Debian), CI/CD (GitHub Actions, GitLab CI), Bash, AWS S3" }
+    - { label: Testiranje i dokumentacija, value: "Jest, Swagger/OpenAPI" }
+    - { label: Dizajn, value: "Adobe Photoshop, Krita, Figma (osnovno) · kartice proizvoda i infografike, baneri, landing stranice, ilustracije, prezentacije" }
+    - { label: Marketing (praktični kursevi), value: "prodajni levak, analiza ciljne publike, strategija sadržaja" }
+    - { label: Radila sam i sa, value: "PHP/Laravel, C#, React Native, Flutter/Dart, Python" }
+    - { label: Alati i AI, value: "Git · agentski AI alati (Claude Code) za automatizaciju procesa i brže prototipovanje" }
+  personalProjects:
+    - title: LangLib – aplikacija za učenje jezika
+      summary: Alat za učenje stranih jezika
+      bullets:
+        - "Projektovala sam kompletnu arhitekturu od nule: baza podataka, API, UI."
+        - Redis za idempotentnost plaćanja, upravljanje cron zastavicama i infrastrukturu rang-liste (sorted sets).
+        - RabbitMQ redovi zadataka za pozadinsku obradu podataka.
+        - Kontejnerizacija svih servisa u Dockeru za deploy i skaliranje.
+      techStack: "Tehnologije: Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker"
+    - title: Vizuelni roman
+      summary: Projekat igre
+      bullets:
+        - Lokalno sam pokrenula Qwen2.5-7B-Instruct preko llama-server.
+        - Bekend servis poziva API llama-servera za generisanje dijaloga i replika likova, što svakom liku daje sopstvenu ličnost i stil govora bez spoljnih LLM API-ja.
+      techStack: "Tehnologije: NestJS, Node.js, llama-server, Docker"
+    - title: Kviz-kartice za učenje jezika
+      summary: Mali lični projekat, lokalno oflajn čuvanje kartica
+      bullets: []
+      techStack: "Tehnologije: React Native, SQLite, Android build preko Android Studija"
+    - title: Mobilna aplikacija za rad sa slikama
+      bullets:
+        - Flutter klijent sa foto-editorom i fidom preporučenog sadržaja; bekend u NestJS.
+        - Python mikroservis za obradu slika.
+        - Python mikroservis za moderaciju sadržaja (detekcija eksplicitnog sadržaja pri otpremanju).
+        - Pozadinski Node.js worker za asinhronu obradu.
+        - AWS S3 za skladištenje slika u oblaku.
+      techStack: "Tehnologije: Flutter/Dart, NestJS, Node.js, Python, AWS S3, Docker"
+    - title: Telegram botovi
+      bullets:
+        - Bot za upoznavanje sa upitnicima i spajanjem parova.
+        - Bot za traženje posla.
+        - Komande i obrada korisničkog unosa.
+      techStack: "Tehnologije: Node.js, Telegram Bot API"
+    - title: VK čet-bot
+      bullets:
+        - Bot-igra sa interaktivnim funkcijama.
+        - Sistem komandi i logika igre.
+        - Integracija sa VKontakte API-jem za obradu poruka.
+      techStack: "Tehnologije: Node.js, VK API"
+    - title: Korporativni mesindžer sa upravljanjem zadacima
+      status: Diplomski rad (univerzitet)
+      bullets:
+        - Full-stack aplikacija za internu komunikaciju u kompaniji.
+        - Autorizacija i upravljanje korisnicima.
+        - Četovi i dodela zadataka.
+        - Baza podataka za istoriju poruka i zadataka.
+      techStack: "Tehnologije: NestJS, React, Redux, PostgreSQL"
+    - title: Internet prodavnica nakita
+      status: Diplomski rad (koledž)
+      bullets:
+        - Autorizacija i registracija korisnika.
+        - Katalog proizvoda sa kategorijama i filterima.
+        - Korpa i poručivanje.
+        - Baza podataka za upravljanje proizvodima i porudžbinama.
+      techStack: "Tehnologije: React, SQLite"
+  short:
+    personalHighlights:
+      - title: LangLib – platforma za učenje jezika
+        note: "Full-stack platforma za učenje jezika: plaćanja, idempotentnost, pretraga sličnih reči. Next.js, NestJS, MongoDB, Redis, RabbitMQ."
+      - title: Vizuelni roman
+        note: Projekat igre sa lokalnim LLM-om (Qwen2.5-7B preko llama-server) koji generiše jedinstvene dijaloge likova.
+      - title: Mobilna aplikacija za rad sa slikama
+        note: Flutter klijent sa foto-editorom, NestJS bekend, Python servisi za obradu slika i moderaciju sadržaja.
+    personalOther: Napravila sam i kviz-kartice za učenje jezika (React Native), Telegram botove (upoznavanje, traženje posla), bot-igru za VKontakte i dva diplomska rada – korporativni mesindžer i internet prodavnicu nakita.
+
+# ── SAJT
+site:
+  logo: { base: D., accent: Elena }
+  cvButtons: { full: CV.PDF ↓, short: CV kratko ↓ }
+  nav:
+    about: o meni
+    work: projekti
+    gallery: galerija
+    experience: iskustvo
+    skills: stek
+    contact: kontakt
+  hero:
+    titleWhite: full stack
+    titlePink: razvoj
+    subtitle: "Zdravo, ja sam Elena. Imam {ageText}. Već {yearsText} pravim skalabilne veb aplikacije. Specijalizovana sam za obradu velikih količina podataka, optimizaciju API-ja i modularne sisteme za automatizaciju poslovnih procesa; imam praktično DevOps iskustvo: sama postavljam i debagujem svoje servise u produkciji. Kako se to desilo? Na drugoj godini koledža prijavila sam se na oglas za programera kod lokalnog mobilnog operatera i primili su me. Eto tako c:"
+    ctaPrimary: moji projekti →
+    sticker1: kodiramo
+    sticker2: RUN IT
+  skillsStickerText: + volim da istražujem nove stvari ♥
+  liveStickerText: + živi primer ♥
+  projectsSectionTitle: projekti
+  codeOnGithubText: Kompletan kod je u repozitorijumu na GitHub-u.
+  seeGalleryText: Snimci ekrana projekta su u galeriji ispod ↓
+  gallery:
+    sectionTitle: galerija
+    subtitle: vizuelna strana projekata — pravi snimci ekrana interfejsa i dizajna.
+    captions:
+      - LangLib — moja platforma za jezike
+      - LangLib — režimi vežbanja
+      - LangLib — ukrštenica
+      - LangLib — pretraga i analogije reči
+      - NPC Dialogue — jedan od režima vizuelnog romana
+      - Moderacija fotografija — blokiran sadržaj
+      - Flashcards — moja aplikacija za ponavljanje reči
+      - Moj grad — dizajn ekrana za prijavu
+  projects:
+    langLib:
+      tabLabel: LangLib
+      status: završna faza razvoja · lični projekat
+      title: LangLib — platforma za učenje jezika
+      description: "Platforma za učenje jezika: plaćanja, idempotentnost operacija, pretraga analogija reči, režimi vežbanja. Projekat je u završnoj fazi razvoja — uskoro izlazi u svet."
+    flashcards:
+      tabLabel: Flashcards
+      status: lični projekat
+      title: Flashcards — moja aplikacija za ponavljanje reči
+      description: Mobilna aplikacija u React Native za pamćenje reči metodom razmaknutog ponavljanja, sa lokalnim čuvanjem na uređaju.
+    cdrParser:
+      tabLabel: CDR Parser
+      status: highload · komercijalni projekat
+      title: CDR Streaming Parser
+      description: "Fajlovi sa milionima zapisa ne mogu ceo da stanu u memoriju: čitam ih u delovima kroz stream, stavljam u red i upisujem u bazu u paketima."
+    moderation:
+      tabLabel: Moderacija fotografija
+      status: u razvoju · lični projekat
+      title: NSFW moderacija otpremanja
+      description: Python mikroservis proverava svaku otpremljenu fotografiju pre nego što stigne u S3 (deo moje aplikacije sa foto-editorom u Flutteru i bekendom u NestJS).
+    sticker:
+      tabLabel: Stiker
+      status: CSS rešenja
+      title: Stiker na selotejpu
+      description: "Baš onaj roze stiker koji vidite na ovom sajtu c:"
+      cssComment: /* traka selotejpa gore */
+      htmlComment: "&lt;!-- običan html --&gt;"
+      reactComment: // upotreba
+    catRunner:
+      tabLabel: Mačka trkač
+      status: mini igra
+      title: Pomozite mački da stigne klupko
+      description: "Ako vam je dosadilo čitanje, odmorite se uz mačku (inspirisano poznatim dinosaurusom :D)"
+    memoryGame:
+      tabLabel: Memorija
+      status: mini igra
+      title: Pronađi par mačaka
+      description: "Pronađite sve parove mačaka c:"
+    whackAMole:
+      tabLabel: Mačka u kutiji
+      status: mini igra
+      title: Uhvati mačku
+      description: Mačka iskače iz nasumične kutije. Kliknite pre nego što se ponovo sakrije.
+  skillsSectionTitle: moj stek
+  skillGroupLabels:
+    backend: bekend
+    frontend: frontend
+    mobile: mobilni razvoj
+    data: podaci i redovi
+    devops: devops i alati
+    design: dizajn
+  experienceSectionTitle: radno iskustvo
+  present: danas
+  aboutSectionTitle: o meni
+  aboutText: "Zanimaju me složeni sistemi i arhitektura. {status.seeking} — {status.formats}. U slobodno vreme radim na ličnim projektima."
+  aboutFacts:
+    - { icon: bolt, text: "{yearsText} u komercijalnom razvoju" }
+    - { icon: network, text: highload i distribuirani sistemi }
+    - { icon: award, text: priznanje kompanije za uvođenje modula portala }
+    - { icon: clipboard, text: "PM zadaci: pišem specifikacije, raspoređujem zadatke timu, govorim istim jezikom kao marketing" }
+    - { icon: trending, text: "marketing (praktični kursevi): prodajni levak, analiza ciljne publike, strategija sadržaja" }
+    - { icon: bot, text: koristim Claude Code za rutinske zadatke }
+    - { icon: globe, text: "jezici: {languages}" }
+  personalFacts:
+    - { icon: berry, text: volim jagode }
+    - { icon: palette, text: "omiljene boje: bordo, roze, crna i još mnogo drugih" }
+    - { icon: cat, text: imam mačku po imenu Persik }
+    - { icon: plane, text: volim da putujem }
+    - { icon: car, text: "imam vozačku dozvolu, vozim auto" }
+    - { icon: sparkle, text: "volim anime, mangu, filmove, serije, knjige, crtanje, ples, sport" }
+  educationSectionTitle: obrazovanje
+  coursesLabel: kursevi i sertifikati
+  footer:
+    headingBefore: spremna da se pridružim
+    headingAfter: "vašem "
+    headingHighlight: timu
+    location: "{status.location} · {status.formats}"
+    stickyLine1: biće mi drago
+    stickyLine2: da mi pišete
+  footerBottom: © 2026 napravljeno s ljubavlju
+  common: { scoreLabel: poeni, bestLabel: rekord }
+  runner:
+    startHint: razmak ili dodir — skok
+    gameOverText: sudar!
+    restartHint: razmak — ponovo
+  memory:
+    movesLabel: potezi
+    winText: svi parovi su pronađeni!
+    playAgainHint: dodirni karticu za novu igru
+  whack:
+    startHint: dodir — počni
+    timeLabel: vreme
+    gameOverText: vreme je isteklo!
+    restartHint: dodir — ponovo

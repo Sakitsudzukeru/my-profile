@@ -77,7 +77,15 @@ onBeforeUnmount(() => {
   display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 1.1rem;
   overflow-x: auto; overflow-y: hidden; padding: 0.3rem 0.3rem 1rem;
   scroll-snap-type: x proximity;
+  /* thin rose scrollbar instead of the default grey one (Firefox / Chrome) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 123, 147, 0.55) transparent;
 }
+/* Safari */
+.masonry::-webkit-scrollbar { height: 6px; }
+.masonry::-webkit-scrollbar-track { background: transparent; }
+.masonry::-webkit-scrollbar-thumb { background: rgba(217, 123, 147, 0.55); border-radius: 999px; }
+.masonry::-webkit-scrollbar-thumb:hover { background: var(--rose-glow); }
 
 .gallery-card {
   flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; gap: 0.7rem;

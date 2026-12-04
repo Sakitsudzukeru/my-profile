@@ -1,4 +1,6 @@
-export type Locale = 'ru' | 'en'
+/** Site languages, in the order shown in the switcher. The first one is the default. */
+export const LOCALES = ['en', 'sr', 'ru'] as const
+export type Locale = (typeof LOCALES)[number]
 
 export interface NavLink {
   href: string
@@ -111,8 +113,7 @@ export interface SiteContent {
   navLinks: NavLink[]
   socialLinks: SocialLink[]
   logo: { base: string; accent: string }
-  cvButtonLabel: string
-  cvShortButtonLabel: string
+  cvLinks: { kind: 'full' | 'short'; label: string; href: string; download: string }[]
   hero: {
     eyebrow: string
     titleWhite: string
@@ -150,61 +151,6 @@ export interface SiteContent {
     stickyLine1: string
     stickyLine2: string
   }
-  footerBottom: string
-  common: { scoreLabel: string; bestLabel: string }
-  runner: { startHint: string; gameOverText: string; restartHint: string }
-  memory: { movesLabel: string; winText: string; playAgainHint: string }
-  whack: { startHint: string; timeLabel: string; gameOverText: string; restartHint: string }
-}
-
-export interface Dictionary {
-  nav: { about: string; work: string; gallery: string; experience: string; skills: string; contact: string }
-  hero: {
-    eyebrow: string
-    titleWhite: string
-    titlePink: string
-    subtitle: string
-    ctaPrimary: string
-    sticker1: string
-    sticker2: string
-  }
-  skillsStickerText: string
-  liveStickerText: string
-  projectsSectionTitle: string
-  codeOnGithubText: string
-  seeGalleryText: string
-  gallery: { sectionTitle: string; subtitle: string; captions: string[] }
-  projects: {
-    langLib: { tabLabel: string; status: string; title: string; description: string }
-    flashcards: { tabLabel: string; status: string; title: string; description: string }
-    cdrParser: { tabLabel: string; status: string; title: string; description: string }
-    moderation: { tabLabel: string; status: string; title: string; description: string }
-    sticker: {
-      tabLabel: string
-      status: string
-      title: string
-      description: string
-      cssComment: string
-      htmlComment: string
-      reactComment: string
-    }
-    catRunner: { tabLabel: string; status: string; title: string; description: string }
-    memoryGame: { tabLabel: string; status: string; title: string; description: string }
-    whackAMole: { tabLabel: string; status: string; title: string; description: string }
-  }
-  skillsSectionTitle: string
-  skillGroupLabels: { backend: string; frontend: string; mobile: string; data: string; devops: string; design: string }
-  experienceSectionTitle: string
-  timeline: TimelineItem[]
-  aboutSectionTitle: string
-  aboutText: string
-  aboutFacts: AboutFact[]
-  personalFacts: AboutFact[]
-  educationSectionTitle: string
-  education: EducationItem[]
-  coursesLabel: string
-  courses: string[]
-  footer: { headingBefore: string; headingAfter: string; headingHighlight: string; location: string; stickyLine1: string; stickyLine2: string }
   footerBottom: string
   common: { scoreLabel: string; bestLabel: string }
   runner: { startHint: string; gameOverText: string; restartHint: string }

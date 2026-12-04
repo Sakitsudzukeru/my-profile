@@ -32,19 +32,20 @@ const { content } = useContent()
         <CatIcon :width="44" :height="35" body-fill="#f5ebec" eye-fill="#c15b74" :eye-radius="2.6" mouth="dot" :mouth-radius="2.4" />
       </div>
 
-      <StickyNote rotate="r" style="width: 280px;">{{ content.skillsStickerText }}</StickyNote>
+      <StickyNote rotate="r" style="width: 280px; max-width: 100%;">{{ content.skillsStickerText }}</StickyNote>
     </div>
   </section>
 </template>
 
 <style scoped>
-.stack-section { position: relative; width: fit-content; display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+.stack-section { position: relative; width: fit-content; max-width: 100%; display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
 
-.skill-groups { display: flex; flex-direction: column; gap: 1.1rem; flex: 1; max-width: 620px; }
+/* basis 280px: next to the sticker when there's room, on its own row (never squeezed) when there isn't */
+.skill-groups { display: flex; flex-direction: column; gap: 1.1rem; flex: 1 1 280px; max-width: 620px; min-width: 0; }
 .skill-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .group-label {
   font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gold);
-  text-transform: uppercase; letter-spacing: 0.05em;
+  text-transform: uppercase; letter-spacing: 0.05em; overflow-wrap: anywhere;
 }
 .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tag {

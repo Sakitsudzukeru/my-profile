@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { isWinter } from '../../content/season'
+import { SANTA_HAT } from './santaHat'
+
 const HEAD_PATH =
   'M14 30 Q10 10 22 8 L20 2 L28 8 Q32 6 36 8 L44 2 L42 8 Q54 10 50 30 Q50 40 32 40 Q14 40 14 30Z'
 const TAIL_PATH = 'M50 28 Q62 20 60 34 Q56 38 48 34Z'
@@ -26,6 +29,8 @@ interface Props {
   mouthStrokeWidth?: number
   mouthCy?: number
   mouthRadius?: number
+  /** Hide the winter Santa hat on this cat. */
+  noHat?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -45,10 +50,11 @@ const props = withDefaults(defineProps<Props>(), {
 
 const smilePath = props.mouthWidth === 'wide' ? SMILE_WIDE : SMILE_NARROW
 const mouthColor = props.mouthColor ?? props.eyeFill
+const showHat = isWinter && !props.noHat
 </script>
 
 <template>
-  <svg :width="width" :height="height" viewBox="0 0 64 50">
+  <svg :width="width" :height="height" viewBox="0 0 64 50" :overflow="showHat ? 'visible' : undefined">
     <g :opacity="bodyOpacity">
       <path :d="HEAD_PATH" :fill="bodyFill" :stroke="bodyStroke" :stroke-width="bodyStroke ? bodyStrokeWidth ?? 1 : undefined" />
 
@@ -69,6 +75,11 @@ const mouthColor = props.mouthColor ?? props.eyeFill
       <circle v-else-if="mouth === 'dot'" :cx="32" :cy="mouthCy" :r="mouthRadius" :fill="mouthColor" />
 
       <path :d="TAIL_PATH" :fill="bodyFill" />
+    </g>
+    <g v-if="showHat">
+      <path :d="SANTA_HAT.cone" :fill="SANTA_HAT.red" />
+      <rect v-bind="SANTA_HAT.band" :fill="SANTA_HAT.fur" :stroke="SANTA_HAT.furEdge" stroke-width="0.7" />
+      <circle v-bind="SANTA_HAT.pompom" :fill="SANTA_HAT.fur" />
     </g>
   </svg>
 </template>
