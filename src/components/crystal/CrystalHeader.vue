@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
 
 /* ---------- phone ---------- */
 .hdr.lite { padding: 14px 16px; z-index: 6; }
-.hdr.lite.solid { padding: 10px 16px; background: linear-gradient(180deg, rgba(9,6,11,.92) 60%, rgba(9,6,11,0)); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
+.hdr.lite.solid { padding: 10px 16px 18px; background: linear-gradient(180deg, rgba(9,6,11,.92) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 0; }
 .hdr.lite .logo { font-size: 30px; }
 .burger {
   width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(242,201,214,.28); background: rgba(255,236,246,.05);
@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
 
 .menu {
   position: fixed; inset: 0; z-index: 5; overflow-y: auto; padding: 84px 20px 120px;
-  background: rgba(9,6,11,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: #09060B; /* fully opaque: at .97 the bright page text still showed through */
   display: flex; flex-direction: column; gap: 18px; color: #F4EAF0;
 }
 .mlinks { display: flex; flex-direction: column; }

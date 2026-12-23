@@ -110,8 +110,23 @@ function onKey(e: KeyboardEvent) {
   select(active.value + (e.key === 'ArrowRight' ? 1 : -1))
 }
 
+// phone: the stairs and the cat are a fixed backdrop. While text covers the band where the
+// landing sits, the backdrop dims, so the cat never stands on top of a paragraph.
+const covered = ref(false)
+function onCover() {
+  if (!lite.value || !gl.value) { covered.value = false; return }
+  const h = window.innerHeight, top = h * 0.1, bottom = h * 0.45
+  covered.value = [...document.querySelectorAll<HTMLElement>('.m-sec')].some((el) => {
+    const r = el.getBoundingClientRect()
+    return r.top < bottom && r.bottom > top
+  })
+}
+watch([lite, gl], onCover)
+
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener('scroll', onCover, { passive: true })
+  window.addEventListener('resize', onCover)
   if (!root.value) return
   const projects = sceneProjects()
   const [{ mountCrystalWorld }] = await Promise.all([import('../../crystal/scene'), loadCardFonts(projects)])
@@ -136,13 +151,15 @@ watch(locale, async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener('scroll', onCover)
+  window.removeEventListener('resize', onCover)
   disposed = true
   ctrl?.dispose()
 })
 </script>
 
 <template>
-  <div ref="root" class="cw" :class="{ lite, gl }">
+  <div ref="root" class="cw" :class="{ lite, gl, covered }">
     <div class="layer-gl" aria-hidden="true">
       <div data-stage class="stage"><canvas data-gl class="gl"></canvas></div>
     </div>
@@ -484,7 +501,7 @@ onBeforeUnmount(() => {
 }
 .lbl::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #F2C9D6; box-shadow: 0 0 12px #D48FA8; flex: none; }
 .lbl-center { justify-content: center; }
-.pronoun { font-weight: 300; }
+.pronoun { font-weight: 300; font-style: italic; margin: 0 .04em; } /* a slanted I can't pass for a bar */
 .h2 { margin: 0; font-weight: 200; font-size: clamp(48px, 4.6vw, 72px); line-height: .95; letter-spacing: -.045em; }
 .g {
   position: relative; background: linear-gradient(155deg, rgba(36,25,40,.95), rgba(18,12,20,.94) 60%);
@@ -557,8 +574,9 @@ onBeforeUnmount(() => {
 
 /* ---------- 0 · about ---------- */
 .lite-cat { display: none; }
-.about { position: absolute; left: 56px; bottom: 56px; width: min(600px, 46vw); display: flex; flex-direction: column; gap: 16px; pointer-events: auto; }
-.hero-title { margin: 4px 0 4px; font-weight: 200; font-size: clamp(92px, 9vw, 150px); line-height: .84; letter-spacing: -0.06em; }
+.about { position: absolute; left: 56px; bottom: 56px; top: 110px; width: min(600px, 46vw); display: flex; flex-direction: column; justify-content: safe flex-end; gap: 16px; pointer-events: none; }
+.about > * { pointer-events: auto; }
+.hero-title { margin: 4px 0 4px; font-weight: 200; font-size: clamp(64px, min(9vw, 13vh), 150px); line-height: .84; letter-spacing: -0.06em; }
 .summary { font-size: 16px; line-height: 1.6; color: #DCCFD8; }
 .location { font-size: 12px; letter-spacing: .06em; color: #B9A9B5; }
 .employment { margin-top: -8px; font-size: 13px; line-height: 1.5; color: #B9A9B5; }
@@ -673,7 +691,8 @@ onBeforeUnmount(() => {
 
 /* phone with WebGL: the stairs and the cat stay behind as a fixed backdrop while the content scrolls over them */
 .cw.lite.gl { background: #0D090F; }
-.cw.lite.gl .layer-gl { display: block; position: fixed; inset: 0; z-index: 0; }
+.cw.lite.gl .layer-gl { display: block; position: fixed; inset: 0; z-index: 0; transition: opacity .5s; }
+.cw.lite.gl.covered .layer-gl { opacity: .25; }
 .cw.lite.gl .layer-gl::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(9,6,11,0) 0%, rgba(9,6,11,0) 30%, rgba(9,6,11,.6) 46%, rgba(9,6,11,.82) 100%);
@@ -683,7 +702,8 @@ onBeforeUnmount(() => {
 .cw.lite.gl .prog, .cw.lite.gl .cur, .cw.lite.gl .lite-cat { display: none; }
 .cw.lite.gl .sec-hero .stick { padding-top: 46vh; }
 /* phone: every section starts on a fresh screen, the next one never peeks into the current */
-.cw.lite.gl .sec { min-height: 100vh; min-height: 100svh; }
+.cw.lite.gl .sec-hero { min-height: 100vh; min-height: 100svh; }
+.cw.lite.gl .sec-exp .stick, .cw.lite.gl .sec-skills .stick, .cw.lite.gl .sec-projects .stick { padding-bottom: 22vh; }
 .cw.lite.gl .layer-text { text-shadow: 0 1px 14px rgba(9,6,11,.95), 0 0 3px rgba(9,6,11,.7); }
 
 /* ---------- phone sections (design canvas: "Mobile") ---------- */
