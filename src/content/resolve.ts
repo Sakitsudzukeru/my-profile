@@ -61,6 +61,13 @@ function fullYearsBetween(from: string, to: Date): number {
   return Math.floor(months / 12)
 }
 
+/** Whole months from "YYYY-MM" to `to`, rounded down to half a year: 55 months → 4.5. */
+function halfYearsBetween(from: string, to: Date): number {
+  const start = parseMonth(from)
+  const months = (to.getFullYear() - start.y) * 12 + (to.getMonth() + 1 - start.m)
+  return Math.floor(months / 6) / 2
+}
+
 function jobEnd(profile: ProfileData, today: Date): Date {
   if (!profile.job.end) return today
   const { y, m } = parseMonth(profile.job.end)
@@ -80,11 +87,12 @@ function formatPeriod(profile: ProfileData, style: 'numeric' | 'short', locale: 
 }
 
 function buildVars(profile: ProfileData, data: LocaleData, locale: Locale, today: Date): Record<string, string> {
-  const years = fullYearsBetween(profile.job.start, jobEnd(profile, today))
+  const years = halfYearsBetween(profile.job.start, jobEnd(profile, today))
+  const yearsNumber = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(years)
   const age = fullYearsBetween(profile.birthMonth, today)
   const vars: Record<string, string> = {
-    years: `${years}+`,
-    yearsText: `${years}+ ${yearsWord(locale, years)}`,
+    years: yearsNumber,
+    yearsText: `${yearsNumber} ${yearsWord(locale, years)}`,
     age: String(age),
     ageText: `${age} ${yearsWord(locale, age)}`,
     languages: data.languages.map((l) => `${l.name} — ${l.level}`).join(', '),

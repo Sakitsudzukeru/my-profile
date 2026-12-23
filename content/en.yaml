@@ -8,6 +8,7 @@ languages:
   - { name: Russian, level: native }
   - { name: English, level: B2 (actively improving) }
   - { name: Serbian, level: "A1, taking a course" }
+  - { name: French, level: A1 }
 
 experience:
   company: { site: Mobile Operator, cv: "Mobile operator (telecom), Russia" }

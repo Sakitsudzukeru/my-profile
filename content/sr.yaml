@@ -8,6 +8,7 @@ languages:
   - { name: ruski, level: maternji }
   - { name: engleski, level: B2 (aktivno usavršavam) }
   - { name: srpski, level: "A1, pohađam kurs" }
+  - { name: francuski, level: A1 }
 
 experience:
   company: { site: Mobilni operater, cv: "Mobilni operater (telekom), Rusija" }
