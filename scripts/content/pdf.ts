@@ -8,71 +8,27 @@ const PAGE_HEIGHT = 841.89
 const MARGIN = 48
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2
 type Rgb = readonly [number, number, number]
-const WINE: Rgb = [140, 40, 65]
 const INK: Rgb = [30, 26, 27]
 const DIM: Rgb = [120, 110, 112]
-const CAT: Rgb = [140, 40, 63]
 const FONT = 'PTSans'
 
 const fontBase64 = (name: string) => readFileSync(new URL(`./fonts/${name}`, import.meta.url)).toString('base64')
 
-// The site's cat logo (64×50 viewBox), as quadratic/line segments from the original SVG.
-type Seg = ['L', number, number] | ['Q', number, number, number, number]
-const CAT_BODY: { start: [number, number]; segs: Seg[] } = {
-  start: [14, 30],
-  segs: [
-    ['Q', 10, 10, 22, 8], ['L', 20, 2], ['L', 28, 8], ['Q', 32, 6, 36, 8], ['L', 44, 2], ['L', 42, 8],
-    ['Q', 54, 10, 50, 30], ['Q', 50, 40, 32, 40], ['Q', 14, 40, 14, 30],
-  ],
-}
-const CAT_TAIL: { start: [number, number]; segs: Seg[] } = {
-  start: [50, 28],
-  segs: [['Q', 62, 20, 60, 34], ['Q', 56, 38, 48, 34]],
-}
-
-/** Converts absolute SVG-style segments into jsPDF's relative `lines` format (quadratics → cubics). */
-function toJsPdfLines(shape: { start: [number, number]; segs: Seg[] }): number[][] {
-  let [x, y] = shape.start
-  return shape.segs.map((seg) => {
-    if (seg[0] === 'L') {
-      const out = [seg[1] - x, seg[2] - y]
-      ;[x, y] = [seg[1], seg[2]]
-      return out
-    }
-    const [, qx, qy, ex, ey] = seg
-    const c1 = [(2 / 3) * (qx - x), (2 / 3) * (qy - y)]
-    const c2 = [ex - x + (2 / 3) * (qx - ex), ey - y + (2 / 3) * (qy - ey)]
-    const out = [...c1, ...c2, ex - x, ey - y]
-    ;[x, y] = [ex, ey]
-    return out
-  })
-}
-
-function drawCat(doc: jsPDF, x: number, y: number, width: number) {
-  const s = width / 64
-  doc.setFillColor(...CAT)
-  for (const shape of [CAT_BODY, CAT_TAIL]) {
-    doc.lines(toJsPdfLines(shape), x + shape.start[0] * s, y + shape.start[1] * s, [s, s], 'F', true)
-  }
-  doc.setFillColor(255, 255, 255)
-  doc.circle(x + 24 * s, y + 24 * s, 2.4 * s, 'F')
-  doc.circle(x + 40 * s, y + 24 * s, 2.4 * s, 'F')
-}
-
-export function renderCv(cv: CvDocument): { bytes: Uint8Array; pages: number } {
+export function renderCv(source: CvDocument): { bytes: Uint8Array; pages: number } {
+  // PT Sans has no arrow glyph: "actual → history" would print with a gap
+  const cv: CvDocument = JSON.parse(JSON.stringify(source).replaceAll('→', '->'))
   const doc = new jsPDF({ unit: 'pt', format: 'a4' })
   doc.addFileToVFS('PTSans-Regular.ttf', fontBase64('PTSans-Regular.ttf'))
   doc.addFont('PTSans-Regular.ttf', FONT, 'normal')
   doc.addFileToVFS('PTSans-Bold.ttf', fontBase64('PTSans-Bold.ttf'))
   doc.addFont('PTSans-Bold.ttf', FONT, 'bold')
   doc.setFont(FONT, 'normal')
+  if (cv.kind === 'short') return renderShort(doc, cv)
 
   let y = MARGIN
   let pageNum = 1
 
   function drawChrome() {
-    drawCat(doc, MARGIN, 20, 20)
-    drawCat(doc, PAGE_WIDTH - MARGIN - 20, PAGE_HEIGHT - 36, 20)
     doc.setFont(FONT, 'normal')
     doc.setFontSize(8)
     doc.setTextColor(...DIM)
@@ -98,7 +54,7 @@ export function renderCv(cv: CvDocument): { bytes: Uint8Array; pages: number } {
     ensureSpace(24)
     doc.setFont(FONT, 'bold')
     doc.setFontSize(13)
-    doc.setTextColor(...WINE)
+    doc.setTextColor(...INK)
     doc.text(text, MARGIN, y)
     y += 18
   }
@@ -161,7 +117,7 @@ export function renderCv(cv: CvDocument): { bytes: Uint8Array; pages: number } {
   y += 22
   doc.setFont(FONT, 'normal')
   doc.setFontSize(11)
-  doc.setTextColor(...WINE)
+  doc.setTextColor(...INK)
   doc.text(cv.title, MARGIN, y)
   y += 17
   doc.setFontSize(9)
@@ -178,7 +134,7 @@ export function renderCv(cv: CvDocument): { bytes: Uint8Array; pages: number } {
       y += 13
       x = MARGIN
     }
-    doc.setTextColor(...WINE)
+    doc.setTextColor(...INK)
     doc.textWithLink(c.label, x, y, { url: c.url })
     x += labelWidth
     if (i < cv.contacts.length - 1) {
@@ -263,4 +219,140 @@ export function renderCv(cv: CvDocument): { bytes: Uint8Array; pages: number } {
 
   drawChrome()
   return { bytes: new Uint8Array(doc.output('arraybuffer')), pages: pageNum }
+}
+
+// ── the one-page CV: tighter margins and type, skills as labelled points, ruled section headings
+function renderShort(doc: jsPDF, cv: CvDocument): { bytes: Uint8Array; pages: number } {
+  const M = 34
+  const W = PAGE_WIDTH - M * 2
+  const BODY = 9
+  const LH = 11.1
+  const RULE: Rgb = [200, 194, 197]
+  let y = M + 16
+  let pages = 1
+
+  const font = (style: 'normal' | 'bold', size: number, color: Rgb = INK) => {
+    doc.setFont(FONT, style)
+    doc.setFontSize(size)
+    doc.setTextColor(...color)
+  }
+  const room = (h: number) => {
+    if (y + h <= PAGE_HEIGHT - M) return
+    doc.addPage()
+    pages++
+    y = M + 10
+  }
+  // greedy wrap where the first line is narrower (it starts after a bold label)
+  const wrapAfter = (text: string, first: number, rest: number): string[] => {
+    const words = text.split(/ +/) // only ordinary spaces: "1 000+" keeps its no-break space
+    const lines: string[] = []
+    let line = ''
+    for (const w of words) {
+      const next = line ? `${line} ${w}` : w
+      if (line && doc.getTextWidth(next) > (lines.length ? rest : first)) {
+        lines.push(line)
+        line = w
+      } else line = next
+    }
+    if (line) lines.push(line)
+    return lines
+  }
+  const heading = (text: string) => {
+    y += 7
+    room(26)
+    font('bold', 11)
+    doc.text(text.toUpperCase(), M, y)
+    y += 4
+    doc.setDrawColor(...RULE)
+    doc.setLineWidth(0.6)
+    doc.line(M, y, M + W, y)
+    y += LH + 1
+  }
+  const point = (text: string, label?: string) => {
+    const x = M + 12
+    font('bold', BODY)
+    const lw = label ? doc.getTextWidth(`${label}: `) : 0
+    font('normal', BODY)
+    const lines = wrapAfter(text, W - 12 - lw, W - 12)
+    room(lines.length * LH)
+    doc.text('•', M + 3, y)
+    if (label) {
+      font('bold', BODY)
+      doc.text(`${label}:`, x, y)
+      font('normal', BODY)
+    }
+    lines.forEach((line, i) => doc.text(line, i === 0 ? x + lw : x, y + i * LH))
+    y += lines.length * LH
+  }
+  const paragraph = (text: string) => {
+    font('normal', BODY)
+    for (const line of doc.splitTextToSize(text, W) as string[]) {
+      room(LH)
+      doc.text(line, M, y)
+      y += LH
+    }
+  }
+
+  // header
+  font('bold', 22)
+  doc.text(cv.name, M, y)
+  y += 19
+  font('bold', 11)
+  doc.text(cv.title, M, y)
+  y += 14
+  const [email, ...others] = cv.contacts
+  font('normal', BODY, DIM)
+  // the email ends the location line when it fits, otherwise it leads the line of links
+  const loc = `${cv.location} · `
+  const emailFits = doc.getTextWidth(loc + email.label) <= W
+  if (emailFits) {
+    doc.text(loc, M, y)
+    doc.textWithLink(email.label, M + doc.getTextWidth(loc), y, { url: email.url })
+  } else doc.text(cv.location, M, y)
+  y += LH
+  const links = emailFits ? others : cv.contacts
+  let x = M
+  links.forEach((l, i) => {
+    const label = i < links.length - 1 ? `${l.label} · ` : l.label
+    doc.textWithLink(l.label, x, y, { url: l.url })
+    x += doc.getTextWidth(label)
+    if (i < links.length - 1) doc.text(' · ', x - doc.getTextWidth(' · '), y)
+  })
+  y += LH
+
+  heading(cv.headings.summary)
+  paragraph(cv.summary)
+
+  heading(cv.headings.skills)
+  for (const g of cv.skillGroups) point(g.value, g.label)
+
+  heading(cv.headings.experience)
+  room(LH * 2)
+  font('bold', BODY)
+  doc.text(cv.experience.role, M, y)
+  const rw = doc.getTextWidth(cv.experience.role)
+  font('normal', BODY, DIM)
+  doc.text(` — ${cv.experience.company} · ${cv.experience.period}`, M + rw, y)
+  y += LH + 2
+  for (const proj of cv.experience.projects) {
+    room(LH * 2)
+    font('bold', BODY)
+    for (const line of doc.splitTextToSize(proj.title, W) as string[]) {
+      doc.text(line, M, y)
+      y += LH
+    }
+    for (const b of proj.bullets) point(b)
+    y += 2
+  }
+
+  heading(cv.headings.personalProjects)
+  for (const line of cv.personalLines ?? []) point(line)
+
+  heading(cv.headings.education)
+  for (const line of cv.educationLines ?? []) point(line)
+
+  heading(cv.headings.languages)
+  paragraph(cv.languagesLine)
+
+  return { bytes: new Uint8Array(doc.output('arraybuffer')), pages }
 }

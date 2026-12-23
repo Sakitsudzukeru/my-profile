@@ -21,14 +21,14 @@ winterTheme: auto
 
 cvMaxPages:
   full: 3
-  short: 2
+  short: 1
 
 skillTiles:
-  backend: [TS, Node, Nest, Express, REST API, WebSockets, PHP, Python, "C#"]
-  frontend: [React, Next, Vue, Tailwind]
+  backend: [Node.js, NestJS, Express, hapi.js, TypeScript, REST API, Microservices, RabbitMQ, WebSockets, SMPP, RBAC, Active Directory]
+  frontend: [Next.js, React, Vue.js, HTML, CSS, Sass/SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js]
   mobile: [Flutter, Dart, React Native]
-  data: [PG, Oracle, Mongo, MariaDB, Redis, Prisma, TypeORM, RabbitMQ]
-  devops: [Docker, Nginx, Linux, CI/CD, AWS S3, Git, Jest, Swagger]
+  data: [PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis, Prisma, TypeORM, Mongoose]
+  devops: [Docker, Nginx, Linux, CI/CD, Bash, AWS S3, Git, Jest, Swagger]
   design: [Photoshop, Krita, Figma]
 
 projects:
@@ -65,3 +65,27 @@ gallery:
   - moderation-mobile.png
   - flashcards-card.jpeg
   - mycity-auth.png
+
+crystal:
+  experience:
+    - { tags: NestJS · Next.js · MongoDB }
+    - { tags: Next.js · NestJS · WebSockets }
+    - { tags: Node.js · PostgreSQL · GitHub, github: https://github.com/Sakitsudzukeru/parser }
+    - { tags: PHP · C# · Vue · React }
+    - { tags: Photoshop · SMM }
+  projects:
+    - { images: [language-library-landing.png, langlib-practice.png, langlib-crossword.png, langlib-world.png] }
+    - { portrait: true, images: [npc-dialogue.png] }
+    - { portrait: true, images: [flashcards-card.jpeg], github: https://github.com/Sakitsudzukeru/flashcards }
+    - name: vibe.
+      portrait: true
+      images: [moderation-mobile.png, vibe-landing.jpg, vibe-feed.jpg]
+      github: https://github.com/Sakitsudzukeru/image-moderation-service
+    - { github: https://github.com/Sakitsudzukeru/my-profile }
+    - {}
+    - {}
+    - {}
+    - { images: [jewelry-store.jpg] }
+  skills:
+    secondary: [5, 6]
+    into: 7

@@ -1,8 +1,9 @@
 status:
   eyebrow: "// Нови-Сад · открыта к работе"
   location: Нови-Сад, Сербия
-  formats: офис, гибрид или удалённо
-  seeking: Сейчас живу в Нови-Саде и ищу позицию fullstack-разработчика
+  formats: офис / гибрид (Нови-Сад, Белград) или удалёнка
+  seeking: Рассматриваю позиции Full-Stack / Backend (Junior+ / Middle), System / Business Analyst и стажировки с переобучением
+  employment: В январе открываю предузетника и получаю ВНЖ, возможен B2B
 
 languages:
   - { name: русский, level: родной }
@@ -11,7 +12,7 @@ languages:
   - { name: французский, level: A1 }
 
 experience:
-  company: { site: Mobile Operator, cv: "Мобильный оператор (телеком), Россия" }
+  company: { site: Мобильный оператор (название по запросу), cv: "Мобильный оператор, телеком (название по запросу)" }
   role: { site: Software Engineer (1st category), cv: Инженер-программист 1-й категории }
   description:
     site: "Основной проект — корпоративная платформа управления, которой каждый день пользуются сотрудники компании. Также система массовых SMS-рассылок, потоковый парсер CDR и поддержка легаси-систем."
@@ -35,12 +36,12 @@ experience:
     - title: { site: Потоковый парсер CDR, cv: "Потоковый парсер CDR (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser" }
       bullets:
         - site: "Стек: Node.js, TypeScript, Express, PostgreSQL."
-        - "Заменила ручную обработку: загрузка файла по HTTP, построчный стриминг (readStream + readline), файлы на миллионы строк без загрузки в память."
+        - "Заменила ручную обработку автоматической: загрузка файла по HTTP, построчный стриминг (readStream + readline), файлы на миллионы строк без загрузки в память."
         - Пакетный параметризованный INSERT по 1 000 строк с учётом лимита PostgreSQL в 65 535 параметров, коммит каждые 20 батчей, ROLLBACK при ошибке.
-        - Автосоздание таблицы и недостающих колонок, файлы actual → history / failed, защита от параллельной обработки.
+        - Автосоздание таблицы и недостающих колонок, обработанные файлы переносятся в архив, ошибочные — в отдельную папку, защита от параллельной обработки.
     - title: Легаси и поддержка
       bullets:
-        - "Сайт, внутренние веб-приложения и скрипты: PHP/Laravel, C#, Vue.js, React."
+        - "Сайт, внутренние веб-приложения и скрипты: PHP/Laravel, C#, Vue.js, React (дописывала внутреннюю библиотеку компонентов компании: новые компоненты под новые страницы), вёрстка на Sass/SCSS и Bootstrap, сборка на Webpack."
         - Устранение уязвимостей безопасности в легаси-коде.
         - Разбор и устранение инцидентов в продакшене.
         - "Вспомогательные утилиты на Node.js: генерация служебных записок (премии, отпуска) по шаблонам DOCX и Excel-документов по переданным параметрам."
@@ -69,7 +70,7 @@ courses:
 
 cv:
   name: Елена Дука
-  title: Full-Stack разработчик · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
+  title: Full-Stack / Backend-разработчик (Node.js, NestJS, Next.js) · системный аналитик
   location: "{status.location} · {status.formats}"
   fileName: { full: Елена_Дука_резюме.pdf, short: Елена_Дука_резюме_кратко.pdf }
   present: наст. время
@@ -89,15 +90,15 @@ cv:
     ошибки, работаю с SQL и NoSQL базами, провожу код-ревью, пишу тесты и поддерживаю документацию
     в актуальном состоянии. {status.seeking}.
   skillGroups:
-    - { label: Языки и фреймворки, value: "TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, Vue.js" }
+    - { label: Языки и фреймворки, value: "TypeScript, JavaScript, Node.js, NestJS, Express, hapi.js · Next.js, React, Vue.js, HTML, CSS, Sass/SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js" }
     - { label: Базы данных, value: "PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis · Prisma, TypeORM, Mongoose" }
-    - { label: Обмен сообщениями и real-time, value: "RabbitMQ, WebSockets, фоновые задачи, событийная архитектура" }
+    - { label: Обмен сообщениями и real-time, value: "RabbitMQ, WebSockets, SMPP, фоновые задачи, событийная архитектура" }
     - { label: DevOps, value: "Docker, Nginx, Linux (Ubuntu, Debian), CI/CD (GitHub Actions, GitLab CI), Bash, AWS S3" }
     - { label: Тестирование и документация, value: "Jest, Swagger/OpenAPI" }
     - { label: Дизайн, value: "Adobe Photoshop, Krita, Figma (базово) · карточки товаров и инфографика, баннеры, лендинги, иллюстрации, презентации" }
     - { label: Маркетинг (практические курсы), value: "воронка продаж, анализ ЦА, контент-стратегия" }
     - { label: Также работала с, value: "PHP/Laravel, C#, React Native, Flutter/Dart, Python" }
-    - { label: Инструменты и AI, value: "Git · агентные AI-инструменты (Claude Code) для автоматизации процессов и ускорения разработки" }
+    - { label: Инструменты и AI, value: "Git · Claude Code, Cursor · интеграция локальной LLM (Qwen2.5-7B)" }
   personalProjects:
     - title: LangLib – приложение для изучения языков
       summary: Инструмент для изучения иностранных языков
@@ -106,6 +107,10 @@ cv:
         - Redis для идемпотентности платежей, управления cron-флагами и инфраструктурой лидерборда (sorted sets).
         - Очереди задач RabbitMQ для фоновой обработки данных.
         - Контейнеризация всех сервисов через Docker для деплоя и масштабирования.
+      siteBullets:
+        - "Архитектура с нуля: база данных, API, UI."
+        - "Redis для идемпотентности платежей и лидерборда."
+        - "Очереди RabbitMQ, все сервисы в Docker."
       techStack: "Стек: Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker"
     - title: Визуальная новелла
       summary: Игровой проект
@@ -124,7 +129,18 @@ cv:
         - Python-микросервис контент-модерации (детект эксплицитного контента при загрузке).
         - Фоновый воркер на Node.js для асинхронной обработки.
         - AWS S3 для облачного хранения изображений.
+      siteBullets:
+        - "Клиент на Flutter с фоторедактором и лентой рекомендаций; бэкенд на NestJS."
+        - "Сервисы на Python для обработки картинок и модерации откровенного контента."
+        - "Фоновый воркер на Node.js, картинки в AWS S3."
       techStack: "Стек: Flutter/Dart, NestJS, Node.js, Python, AWS S3, Docker"
+    - title: 3D-портфолио
+      summary: Сайт-портфолио на Three.js с интерфейсом на трёх языках
+      bullets:
+        - "3D-сцена на Three.js: хрустальный кот спускается по винтовой лестнице вместе со скроллом, свечение и постобработка на шейдерах."
+        - Контент на английском, сербском и русском хранится в YAML; из тех же данных собираются PDF-резюме.
+        - "Адаптивная вёрстка: на телефоне 3D-сцена работает фоном под контентом."
+      techStack: "Стек: Vue 3, TypeScript, Three.js, Vite"
     - title: Телеграм-боты
       bullets:
         - Разработка бота для знакомств с системой анкет и подбора пар.
@@ -154,14 +170,44 @@ cv:
         - Интеграция с базой данных для управления товарами и заказами.
       techStack: "Стек: React, SQLite"
   short:
-    personalHighlights:
-      - title: LangLib – языковая платформа
-        note: "Full-stack платформа для изучения языков: платежи, идемпотентность, поиск похожих слов. Next.js, NestJS, MongoDB, Redis, RabbitMQ."
-      - title: Визуальная новелла
-        note: Игровой проект с локальной LLM (Qwen2.5-7B через llama-server) для генерации уникальных диалогов персонажей.
-      - title: Мобильное приложение для работы с картинками
-        note: Flutter-клиент с фоторедактором, NestJS backend, Python-сервисы обработки изображений и контент-модерации.
-    personalOther: Также делала квиз-карточки для изучения языка (React Native), Telegram-ботов (знакомства, поиск работы), игрового чат-бота для ВКонтакте и два дипломных проекта – корпоративный мессенджер и интернет-магазин украшений.
+    title: "Full-Stack / Backend-разработчик (Node.js, NestJS, Next.js) · системный аналитик"
+    location: "{status.location} · ВНЖ с января 2027, возможен B2B · {status.formats}"
+    summary: "Full-stack разработчик, {yearsText} в продакшене телекома. В мобильном операторе спроектировала модель данных и построила основную корпоративную платформу: ядро на NestJS из {n.modules} модулей, микросервисы для четырёх баз данных и Active Directory и интерфейс на Next.js, которым каждый день пользуются сотрудники. Сопровождала её в продакшене: {n.requests} обращений абонентов и 1 300+ SMS в сутки. Работаю по всему стеку: SQL и PL/SQL, REST API, RBAC и аудит-логи, RabbitMQ, Docker и Nginx на Linux. {status.seeking}."
+    skillGroups:
+      - { label: "Frontend", value: "React, Next.js, TypeScript, JavaScript, Redux, Vue.js, HTML, CSS, Sass / SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js / WebGL, адаптивный UI" }
+      - { label: "Backend", value: "Node.js, NestJS, Express, hapi.js, REST API, микросервисы, RabbitMQ, SMPP, аутентификация через Active Directory, RBAC" }
+      - { label: "Базы данных", value: "PostgreSQL, Oracle (PL/SQL), MariaDB, MongoDB, Redis · моделирование данных, оптимизация запросов · TypeORM, Prisma, Mongoose" }
+      - { label: "DevOps и качество", value: "Docker, Nginx, Linux, Bash, CI/CD (GitHub Actions, GitLab CI), AWS S3 · Git, Jest, Swagger / OpenAPI" }
+      - { label: "Также", value: "Python, FastAPI, C#, PHP/Laravel, Flutter, интеграция локальных LLM" }
+    company: "Мобильный оператор, телеком (название по запросу)"
+    experience:
+      - title: "Корпоративная платформа управления (основной проект)"
+        bullets:
+          - "Спроектировала модель данных и построила ядро на NestJS ({n.modules} модулей, MongoDB) и микросервисы для PostgreSQL, MariaDB, Oracle и Active Directory (hapi.js)."
+          - "Сделала интерфейс на Next.js, которым сотрудники пользуются каждый день: заявки, SMS, обмен данными между подразделениями, выгрузки; RBAC, аудит-лог, валидация входных данных, централизованная обработка ошибок."
+          - "Держала платформу стабильной в продакшене при {n.requests} обращениях абонентов в сутки: оптимизация запросов TypeORM и автоматическое переподключение при обрыве соединения с БД."
+          - "Реализовала SMS по SMPP (отправка, приём, двусторонний обмен) с отдельным consumer’ом RabbitMQ на каждый модуль: {n.smsOut} исходящих и {n.smsIn} входящих сообщений в сутки."
+          - "Написала микросервисы на C# для отчётов по расписанию на email и сбора логов; деплоила сервисы с Docker и Nginx на Linux."
+          - "Проводила код-ревью, писала документацию и менторила джунов; получила награду компании за ключевые модули."
+      - title: "Система массовых SMS-рассылок"
+        bullets:
+          - "Сделала отображение хода рассылок в реальном времени через WebSockets, админ-панель и синхронизацию номеров с порталом по расписанию (cron) (Next.js, NestJS, PostgreSQL)."
+      - title: "Потоковый парсер CDR (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser"
+        bullets:
+          - "Заменила ручную обработку телеком-файлов на миллионы строк загрузкой и построчным стримингом: файл никогда не загружается в память целиком."
+          - "Пакетный параметризованный INSERT по 1 000 строк (в пределах лимита PostgreSQL в 65 535 параметров), коммит каждые 20 батчей, откат при ошибке, автосоздание таблицы; обработанные файлы уходят в архив, ошибочные — в отдельную папку."
+      - title: "Легаси и поддержка"
+        bullets:
+          - "Поддерживала сайт, внутренние веб-приложения и скрипты (PHP/Laravel, C#, Vue.js, React; дописывала внутреннюю библиотеку компонентов компании под новые страницы): рефакторинг, устранение уязвимостей и инцидентов в продакшене; утилиты на Node.js для генерации DOCX и Excel по шаблонам."
+    personalProjects:
+      - "LangLib – платформа для изучения языков: онлайн-оплата с идемпотентностью на Redis и безопасными повторами, фоновые задачи на RabbitMQ, все сервисы в Docker (Next.js, NestJS, MongoDB, Redis, RabbitMQ)."
+      - "vibe. – веб-приложение мудбордов для людей и брендов: «вайбы» из фото со стикерами и движением, лента, коллекции и палитра по фото (NestJS, Python)."
+      - "Визуальная новелла – игра, в которой диалоги персонажей пишет локальная LLM (Qwen2.5-7B на llama-server) через API бэкенда."
+      - "Портфолио – 3D-сайт на Three.js / WebGL с собственными шейдерами и интерфейсом на EN / RU / SR: sakitsudzukeru.github.io/my-profile."
+    education:
+      - "Бакалавр, программная инженерия – Государственный университет им. В. Даля · 2024"
+      - "Техник-программист (диплом с отличием) – Колледж Государственного университета им. В. Даля · 2022"
+    languages: "Русский – родной · Английский – B2 · Сербский – A1, на курсах · Французский – A1"
 
 site:
   logo: { base: D., accent: Elena }
@@ -292,3 +338,58 @@ site:
     timeLabel: время
     gameOverText: время вышло!
     restartHint: тап — заново
+  crystal:
+    role: Full-Stack / Backend-разработчик · системный аналитик · Нови-Сад
+    catHint: Задержи курсор на месте, и кот подойдёт.
+    scrollHint: ЛИСТАЙ ВНИЗ ↓
+    loading: ЕЛЕНА ДУКА · ПОРТФОЛИО
+    skip: ПРОПУСТИТЬ
+    effects: Визуальные эффекты
+    nav: { experience: Опыт, skills: Навыки, projects: Проекты, contact: Контакты }
+    mobile:
+      status: Открыта к работе
+      role: Full-stack разработчик · Нови-Сад
+      lead: "{yearsText} разрабатываю телеком-платформы на Node.js, NestJS и Next.js."
+      downloadCv: Скачать CV ↓
+      contact: Связаться
+      menu: Меню
+      close: Закрыть
+      language: Язык
+      effects: Эффекты
+      mainProject: ОСНОВНОЙ ПРОЕКТ
+      mainBullets:
+        - "Ядро на NestJS: {n.modules} модулей, 4 базы данных и Active Directory"
+        - Интерфейс на Next.js с RBAC и аудит-логом
+        - "SMS по SMPP и RabbitMQ: {n.smsOut} исходящих и {n.smsIn} входящих в сутки"
+      skillTabs: { backend: Backend, frontend: Frontend, data: Данные, devops: DevOps }
+      designMarketing: Дизайн и маркетинг
+      swipe: листай →
+      languagesShort: RU родной · EN B2 · SR A1 · FR A1
+    experience:
+      showAll: Показать всё
+      showLess: Свернуть
+      label: 01 · Опыт
+      titleBefore: Внутри
+      titleEm: ядра
+      stats:
+        - { value: "{years}", label: года }
+        - { value: "{n.modules}", label: модулей }
+        - { value: "{n.requests}", label: заявок/день }
+    skills:
+      label: 02 · Навыки
+      titleBefore: Инструменты, которым я
+      titleEm: доверяю
+    projects:
+      label: 03 · Личные проекты
+      titleBefore: Что я
+      titleEm: сделала
+      kicker: ЛИЧНЫЙ ПРОЕКТ
+      sourceLink: Код на GitHub ↗
+      switchHint: ← → другой проект
+      screensLabel: скрина · нажми, чтобы открыть
+      screenshots: Скриншоты
+    contact:
+      label: 04 · Контакты
+      titleBefore: Давай создадим
+      titleEm: что-нибудь
+      copyright: © 2026 Елена Дука · Нови-Сад

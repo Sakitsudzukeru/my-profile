@@ -64,6 +64,16 @@ export function validateContent(profile: ProfileData, locales: Record<Locale, Lo
     if (locale !== 'en') compareShape(locales.en, locales[locale], '', ['en.yaml', `${locale}.yaml`], errors)
   }
 
+  // crystal.* extras are matched to the CV lists by position, so the lengths must agree
+  const personal = locales.en.cv?.personalProjects?.length ?? 0
+  if ((profile.crystal?.projects?.length ?? 0) !== personal) {
+    errors.push(`profile.yaml → crystal.projects: ${profile.crystal?.projects?.length ?? 0} entries for ${personal} personal projects in en.yaml → cv.personalProjects`)
+  }
+  const jobProjects = (locales.en.experience?.projects ?? []).filter((p) => typeof p.title === 'string' || p.title?.site).length
+  if ((profile.crystal?.experience?.length ?? 0) !== jobProjects) {
+    errors.push(`profile.yaml → crystal.experience: ${profile.crystal?.experience?.length ?? 0} entries for ${jobProjects} projects in en.yaml → experience.projects`)
+  }
+
   for (const locale of LOCALES) {
     const captions = locales[locale].site?.gallery?.captions ?? []
     if (captions.length !== profile.gallery.length) {

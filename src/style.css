@@ -1,35 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
+/* crystal palette: plum night, rose glass, champagne gold */
 :root {
-  --void: #0b0304;
-  --void-2: #150609;
-  --garnet-deep: #2e0813;
-  --garnet: #6d1226;
-  --garnet-glow: #c94a63;
-  --rose: #c15b74;
-  --rose-glow: #d97b93;
-  --gold: #cba36a;
-  --paper: #f2e6e6;
-  --glass-line: rgba(255, 255, 255, 0.12);
-  --glass-fill: rgba(255, 255, 255, 0.045);
-  --glass-fill-strong: rgba(255, 255, 255, 0.08);
-  --ink: #f5ebec;
-  --ink-soft: #bd979e;
-  --ink-dim: #85636a;
+  --void: #0d090f;
+  --void-2: #140e16;
+  --garnet-deep: #281c2c;
+  --garnet: #6e4a63;
+  --garnet-glow: #d48fa8;
+  --rose: #d48fa8;
+  --rose-glow: #f2c9d6;
+  --gold: #e2c29e;
+  --paper: #f4eaf0;
+  --glass-line: rgba(242, 201, 214, 0.16);
+  --glass-fill: rgba(255, 236, 246, 0.04);
+  --glass-fill-strong: rgba(255, 236, 246, 0.09);
+  --ink: #f4eaf0;
+  --ink-soft: #cbbfc8;
+  --ink-dim: #8e7f8a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--void); color: var(--ink); font-family: 'Manrope', sans-serif; overflow-x: hidden; position: relative; }
+body { background: var(--void); color: var(--ink); font-family: 'Inter Tight', system-ui, sans-serif; overflow-x: hidden; position: relative; }
 
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(ellipse 900px 600px at 15% -5%, rgba(60, 60, 64, 0.4), transparent 60%),
-    radial-gradient(ellipse 700px 900px at 100% 25%, rgba(30, 30, 33, 0.65), transparent 55%),
-    radial-gradient(ellipse 700px 500px at 40% 100%, rgba(109, 18, 38, 0.14), transparent 60%);
+    radial-gradient(ellipse 900px 600px at 85% 10%, rgba(212, 143, 168, 0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 10% 90%, rgba(185, 163, 214, 0.08), transparent 60%);
 }
 ::selection { background: var(--rose); color: var(--void); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .container { max-width: 1360px; margin: 0 auto; }
 

@@ -1,22 +1,11 @@
 <script setup lang="ts">
-import AppNav from './components/AppNav.vue'
-import HeroSection from './components/HeroSection.vue'
-import ProjectsSection from './components/projects/ProjectsSection.vue'
-import GallerySection from './components/GallerySection.vue'
-import SkillsSection from './components/SkillsSection.vue'
-import ExperienceSection from './components/ExperienceSection.vue'
-import AppFooter from './components/AppFooter.vue'
-import SnowLayer from './components/SnowLayer.vue'
-import { isWinter } from './content/season'
+import CrystalHeader from './components/crystal/CrystalHeader.vue'
+import CrystalWorld from './components/crystal/CrystalWorld.vue'
 </script>
 
 <template>
-  <AppNav />
-  <HeroSection />
-  <ProjectsSection />
-  <GallerySection />
-  <SkillsSection />
-  <ExperienceSection />
-  <AppFooter />
-  <SnowLayer v-if="isWinter" />
+  <CrystalHeader />
+  <main>
+    <CrystalWorld />
+  </main>
 </template>

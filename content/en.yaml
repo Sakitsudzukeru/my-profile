@@ -1,8 +1,9 @@
 status:
   eyebrow: "// Novi Sad · open to work"
   location: Novi Sad, Serbia
-  formats: on-site, hybrid or remote
-  seeking: I'm now based in Novi Sad and looking for a full-stack role
+  formats: on-site or hybrid (Novi Sad, Belgrade) or remote
+  seeking: Open to Full-Stack / Backend roles (Junior+ / Middle), System / Business Analyst roles and internships with retraining
+  employment: In January I'm registering as a sole proprietor (preduzetnik) and getting a residence permit, so B2B contracts are possible
 
 languages:
   - { name: Russian, level: native }
@@ -11,7 +12,7 @@ languages:
   - { name: French, level: A1 }
 
 experience:
-  company: { site: Mobile Operator, cv: "Mobile operator (telecom), Russia" }
+  company: { site: Mobile operator (name on request), cv: "Mobile operator, telecom (name on request)" }
   role: { site: Software Engineer (1st category), cv: Software Engineer (1st category) }
   description:
     site: "Main project: a corporate management platform that company staff use every day. Also a mass SMS campaign system, a CDR streaming parser and legacy system support."
@@ -37,10 +38,10 @@ experience:
         - site: "Stack: Node.js, TypeScript, Express, PostgreSQL."
         - "Replaced manual processing: file upload over HTTP, line-by-line streaming (readStream + readline) of multi-million-row files without loading them into memory."
         - Parameterised batch INSERTs of 1,000 rows within the PostgreSQL limit of 65,535 parameters, commit every 20 batches, ROLLBACK on error.
-        - Automatic creation of the table and missing columns, actual → history / failed file flow, protection against parallel processing.
+        - Automatic creation of the table and missing columns, processed files moved to a history folder and failed ones to a failed folder, protection against parallel processing.
     - title: Legacy Systems & Support
       bullets:
-        - "Website, internal web apps and scripts: PHP/Laravel, C#, Vue.js, React."
+        - "Website, internal web apps and scripts: PHP/Laravel, C#, Vue.js, React (extended the company's internal component library with new components for new pages), layouts in Sass/SCSS and Bootstrap, Webpack builds."
         - Fixed security vulnerabilities in legacy code.
         - Investigated and resolved production incidents.
         - "Node.js utilities: internal memos (bonuses, vacations) generated from DOCX templates, Excel documents generated from given parameters."
@@ -69,7 +70,7 @@ courses:
 
 cv:
   name: Elena Duka
-  title: Full-Stack Developer · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
+  title: Full-Stack / Backend Developer (Node.js, NestJS, Next.js) · System Analyst
   location: "{status.location} · open to {status.formats} work"
   fileName: { full: Elena_Duka_CV.pdf, short: Elena_Duka_CV_short.pdf }
   present: Present
@@ -88,15 +89,15 @@ cv:
     I build authentication and role-based access, validate input and handle errors carefully, work with
     SQL and NoSQL databases, review code, write tests and keep documentation up to date. {status.seeking}.
   skillGroups:
-    - { label: Languages & Frameworks, value: "TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, Vue.js" }
+    - { label: Languages & Frameworks, value: "TypeScript, JavaScript, Node.js, NestJS, Express, hapi.js · Next.js, React, Vue.js, HTML, CSS, Sass/SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js" }
     - { label: Databases, value: "PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis · Prisma, TypeORM, Mongoose" }
-    - { label: Messaging & Real-time, value: "RabbitMQ, WebSockets, background jobs, event-driven architecture" }
+    - { label: Messaging & Real-time, value: "RabbitMQ, WebSockets, SMPP, background jobs, event-driven architecture" }
     - { label: DevOps, value: "Docker, Nginx, Linux (Ubuntu, Debian), CI/CD (GitHub Actions, GitLab CI), Bash, AWS S3" }
     - { label: Testing & Docs, value: "Jest, Swagger/OpenAPI" }
     - { label: Design, value: "Adobe Photoshop, Krita, Figma (basic) · product cards & infographics, banners, landing pages, illustrations, presentations" }
     - { label: Marketing (practice-based courses), value: "sales funnel, target audience analysis, content strategy" }
     - { label: Also worked with, value: "PHP/Laravel, C#, React Native, Flutter/Dart, Python" }
-    - { label: Tools & AI, value: "Git · agentic AI tooling (Claude Code) for workflow automation and accelerated prototyping" }
+    - { label: Tools & AI, value: "Git · Claude Code, Cursor · local LLM integration (Qwen2.5-7B)" }
   personalProjects:
     - title: LangLib – Language Learning Application
       summary: A toolkit for learning foreign languages
@@ -105,6 +106,10 @@ cv:
         - Redis for payment idempotency, cron flag management, and leaderboard infrastructure (sorted sets).
         - RabbitMQ task queues for background data processing.
         - Containerized all services with Docker for deployment and scaling.
+      siteBullets:
+        - "Full architecture from scratch: database, API, UI."
+        - "Redis for payment idempotency and leaderboards."
+        - "RabbitMQ queues; every service in Docker."
       techStack: "Tech stack: Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker"
     - title: Visual Novel
       summary: Game project
@@ -123,7 +128,18 @@ cv:
         - Python content-moderation microservice (detects explicit content on upload).
         - Node.js background worker for asynchronous processing.
         - AWS S3 for cloud image storage.
+      siteBullets:
+        - "Flutter client with a photo editor and a recommendation feed; NestJS backend."
+        - "Python services for image processing and moderation of explicit content."
+        - "Node.js background worker; images in AWS S3."
       techStack: "Tech stack: Flutter/Dart, NestJS, Node.js, Python, AWS S3, Docker"
+    - title: 3D Portfolio
+      summary: Portfolio site in Three.js with an interface in three languages
+      bullets:
+        - "A 3D scene in Three.js: a crystal cat walks down a spiral staircase as you scroll; glow and post-processing in shaders."
+        - Content in English, Serbian and Russian comes from YAML files; the PDF CVs are generated from the same data.
+        - "Responsive layout: on a phone the 3D scene runs as a backdrop behind the content."
+      techStack: "Tech stack: Vue 3, TypeScript, Three.js, Vite"
     - title: Telegram Bots
       bullets:
         - Built a dating bot with profile forms and matchmaking.
@@ -153,14 +169,44 @@ cv:
         - Integrated a database for managing products and orders.
       techStack: "Tech stack: React, SQLite"
   short:
-    personalHighlights:
-      - title: LangLib – language learning platform
-        note: "Full-stack platform for learning languages: payments, idempotency, similar-word search. Next.js, NestJS, MongoDB, Redis, RabbitMQ."
-      - title: Visual Novel
-        note: Game project with a local LLM (Qwen2.5-7B via llama-server) generating unique character dialogue.
-      - title: Mobile Photo Application
-        note: Flutter client with a photo editor, NestJS backend, Python services for image processing and content moderation.
-    personalOther: Also built language-quiz flashcards (React Native), Telegram bots (dating, job search), a VK game chat bot, and two thesis projects – a corporate messenger and a jewelry online store.
+    title: "Full-Stack / Backend Developer (Node.js, NestJS, Next.js) · System Analyst"
+    location: "{status.location} · residence permit from January 2027, B2B possible · {status.formats}"
+    summary: "Full-stack developer with {yearsText} in telecom production. At a mobile operator I designed the data model and built the main corporate platform: a NestJS core with {n.modules} modules, microservices for four databases and Active Directory, and a Next.js interface that staff use every day. I ran it in production with {n.requests} subscriber requests and 1,300+ SMS a day. I work across the stack: SQL and PL/SQL, REST APIs, RBAC and audit logs, RabbitMQ, Docker and Nginx on Linux. {status.seeking}."
+    skillGroups:
+      - { label: "Frontend", value: "React, Next.js, TypeScript, JavaScript, Redux, Vue.js, HTML, CSS, Sass / SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js / WebGL, responsive UI" }
+      - { label: "Backend", value: "Node.js, NestJS, Express, hapi.js, REST APIs, microservices, RabbitMQ, SMPP, Active Directory auth, RBAC" }
+      - { label: "Databases", value: "PostgreSQL, Oracle (PL/SQL), MariaDB, MongoDB, Redis · data modelling, query optimisation · TypeORM, Prisma, Mongoose" }
+      - { label: "DevOps & Quality", value: "Docker, Nginx, Linux, Bash, CI/CD (GitHub Actions, GitLab CI), AWS S3 · Git, Jest, Swagger / OpenAPI" }
+      - { label: "Also", value: "Python, FastAPI, C#, PHP/Laravel, Flutter, local LLM integration" }
+    company: "Mobile operator, telecom (name on request)"
+    experience:
+      - title: "Corporate Management Platform (main project)"
+        bullets:
+          - "Designed the data model and built the NestJS core ({n.modules} modules, MongoDB) and microservices connecting PostgreSQL, MariaDB, Oracle and Active Directory (hapi.js)."
+          - "Built the Next.js interface staff use every day: requests, SMS, data exchange between departments, exports; RBAC, audit log, input validation, centralised error handling."
+          - "Kept the platform stable in production at {n.requests} subscriber requests a day: TypeORM query optimisation and automatic reconnection after dropped database connections."
+          - "Built SMS over SMPP (send, receive, two-way) with a RabbitMQ consumer per module: {n.smsOut} outbound and {n.smsIn} inbound messages a day."
+          - "Wrote C# microservices for scheduled email reports and log collection; deployed services with Docker and Nginx on Linux."
+          - "Reviewed code, wrote documentation and mentored junior developers; received a company award for key modules."
+      - title: "Mass SMS Campaign System"
+        bullets:
+          - "Built real-time campaign progress over WebSockets, an admin panel and a scheduled (cron) phone number sync with the portal (Next.js, NestJS, PostgreSQL)."
+      - title: "CDR Streaming Parser (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser"
+        bullets:
+          - "Replaced manual processing of multi-million-row telecom files with an upload and line-by-line streaming pipeline that never loads a whole file into memory."
+          - "Parameterised batch inserts of 1,000 rows (within PostgreSQL's 65,535-parameter limit), a commit every 20 batches, rollback on error, automatic table creation; processed files go to history, failed ones to a separate folder."
+      - title: "Legacy Systems & Support"
+        bullets:
+          - "Supported the website, internal web apps and scripts (PHP/Laravel, C#, Vue.js, React; extended the company's in-house component library with new components for new pages): refactoring, security fixes and production incidents; built Node.js tools that generate DOCX and Excel files from templates."
+    personalProjects:
+      - "LangLib – language-learning platform: online payments with Redis idempotency and safe retries, RabbitMQ background jobs, all services in Docker (Next.js, NestJS, MongoDB, Redis, RabbitMQ)."
+      - "vibe. – moodboard web app for people and brands: photo “vibes” with stickers and motion, feed, collections and a colour palette from a photo (NestJS, Python)."
+      - "Visual Novel – game where a local LLM (Qwen2.5-7B on llama-server) writes character dialogue through a backend API."
+      - "Portfolio – 3D site in Three.js / WebGL with custom shaders and an EN / RU / SR interface: sakitsudzukeru.github.io/my-profile."
+    education:
+      - "B.Sc. in Software Engineering – V. Dahl State University · 2024"
+      - "Diploma in Programming (with honors) – V. Dahl State University College · 2022"
+    languages: "Russian – native · English – B2 · Serbian – A1, taking a course · French – A1"
 
 site:
   logo: { base: D., accent: Elena }
@@ -291,3 +337,58 @@ site:
     timeLabel: time
     gameOverText: time's up!
     restartHint: tap to restart
+  crystal:
+    role: Full-Stack / Backend developer · System analyst · Novi Sad
+    catHint: Rest your cursor somewhere and the cat walks over.
+    scrollHint: SCROLL TO EXPLORE ↓
+    loading: ELENA DUKA · PORTFOLIO
+    skip: SKIP
+    effects: Visual effects
+    nav: { experience: Experience, skills: Skills, projects: Projects, contact: Contact }
+    mobile:
+      status: Open to work
+      role: Full-stack developer · Novi Sad
+      lead: "{yearsText} building telecom platforms with Node.js, NestJS and Next.js."
+      downloadCv: Download CV ↓
+      contact: Contact
+      menu: Menu
+      close: Close
+      language: Language
+      effects: Effects
+      mainProject: MAIN PROJECT
+      mainBullets:
+        - NestJS core, {n.modules} modules, 4 databases and Active Directory
+        - Next.js interface with RBAC and an audit log
+        - "SMS over SMPP and RabbitMQ: {n.smsOut} out and {n.smsIn} in a day"
+      skillTabs: { backend: Backend, frontend: Frontend, data: Data, devops: DevOps }
+      designMarketing: Design & marketing
+      swipe: swipe →
+      languagesShort: RU native · EN B2 · SR A1 · FR A1
+    experience:
+      showAll: Show all
+      showLess: Collapse
+      label: 01 · Experience
+      titleBefore: Inside
+      titleEm: the core
+      stats:
+        - { value: "{years}", label: years }
+        - { value: "{n.modules}", label: modules }
+        - { value: "{n.requests}", label: requests/day }
+    skills:
+      label: 02 · Skills
+      titleBefore: Tools I
+      titleEm: trust
+    projects:
+      label: 03 · Personal projects
+      titleBefore: Things I
+      titleEm: built
+      kicker: PERSONAL PROJECT
+      sourceLink: Source on GitHub ↗
+      switchHint: ← → switch project
+      screensLabel: screens · tap to open
+      screenshots: Screenshots
+    contact:
+      label: 04 · Contact
+      titleBefore: Let's build
+      titleEm: something
+      copyright: © 2026 Elena Duka · Novi Sad

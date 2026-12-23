@@ -17,6 +17,56 @@ export type ShowcaseKey =
   | 'memoryGame'
   | 'whackAMole'
 
+interface SectionTitle {
+  label: string
+  titleBefore: string
+  titleEm: string
+}
+
+/** Labels of the 3D page. Its content comes from the CV data (summary, experience, skills, personal projects). */
+export interface CrystalTexts {
+  role: string
+  catHint: string
+  scrollHint: string
+  loading: string
+  skip: string
+  effects: string
+  nav: { experience: string; skills: string; projects: string; contact: string }
+  experience: SectionTitle & { stats: { value: string; label: string }[]; showAll: string; showLess: string }
+  skills: SectionTitle
+  projects: SectionTitle & { kicker: string; sourceLink: string; screenshots: string; switchHint: string; screensLabel: string }
+  contact: SectionTitle & { copyright: string }
+  mobile: CrystalMobileTexts
+}
+
+/** Phone layout: less text on screen, the rest opens on tap. */
+export interface CrystalMobileTexts {
+  status: string
+  role: string
+  lead: string
+  downloadCv: string
+  contact: string
+  menu: string
+  close: string
+  language: string
+  effects: string
+  mainProject: string
+  mainBullets: string[]
+  skillTabs: { backend: string; frontend: string; data: string; devops: string }
+  designMarketing: string
+  swipe: string
+  languagesShort: string
+}
+
+/** Per-item extras of the 3D page, matched by position to the CV's experience projects and personal projects. */
+export interface CrystalProfile {
+  /** `tags`: a one-line stack shown under a collapsed job project on phones. */
+  experience: { github?: string; tags?: string }[]
+  projects: { name?: string; portrait?: boolean; images?: string[]; github?: string }[]
+  /** Site only: CV skill groups (by index) folded into another group, e.g. design and marketing into "also worked with". */
+  skills?: { secondary: number[]; into: number }
+}
+
 export interface ProfileData {
   birthMonth: string
   job: { start: string; end?: string }
@@ -27,6 +77,7 @@ export interface ProfileData {
   skillTiles: Record<SkillGroupKey, string[]>
   projects: Record<ShowcaseKey, { stack: string[]; github?: string }>
   gallery: string[]
+  crystal: CrystalProfile
 }
 
 interface ShowcaseTexts {
@@ -41,11 +92,13 @@ export interface CvPersonalProject {
   status?: string
   summary?: string
   bullets: string[]
+  /** Site only: shorter points for the project card (the PDF keeps `bullets`). */
+  siteBullets?: string[]
   techStack: string
 }
 
 export interface LocaleData {
-  status: { eyebrow: string; location: string; formats: string; seeking: string }
+  status: { eyebrow: string; location: string; formats: string; seeking: string; employment: string }
   languages: { name: string; level: string }[]
   experience: {
     company: Variant
@@ -73,7 +126,18 @@ export interface LocaleData {
     summary: string
     skillGroups: { label: string; value: string }[]
     personalProjects: CvPersonalProject[]
-    short: { personalHighlights: { title: string; note: string }[]; personalOther: string }
+    /** The one-page CV: its own summary, skills and a compressed job section. */
+    short: {
+      title: string
+      location: string
+      summary: string
+      skillGroups: { label: string; value: string }[]
+      company: string
+      experience: { title: string; bullets: string[] }[]
+      personalProjects: string[]
+      education: string[]
+      languages: string
+    }
   }
   site: {
     logo: { base: string; accent: string }
@@ -112,5 +176,6 @@ export interface LocaleData {
     runner: { startHint: string; gameOverText: string; restartHint: string }
     memory: { movesLabel: string; winText: string; playAgainHint: string }
     whack: { startHint: string; timeLabel: string; gameOverText: string; restartHint: string }
+    crystal: CrystalTexts
   }
 }

@@ -25,6 +25,9 @@ export interface CvDocument {
   personalProjects: CvPersonalProject[]
   personalHighlights: { title: string; note: string }[]
   personalOther?: string
+  /** One-page CV: personal projects and education as single lines. */
+  personalLines?: string[]
+  educationLines?: string[]
   languagesLine: string
 }
 
@@ -209,10 +212,17 @@ export function resolveContent(profile: ProfileData, raw: LocaleData, locale: Lo
         kind: 'short',
         fileName: texts.cv.fileName.short,
         maxPages: profile.cvMaxPages.short,
-        courses: texts.courses.filter((c) => c.shortCv !== false).map((c) => c.text),
+        title: texts.cv.short.title,
+        location: texts.cv.short.location,
+        summary: texts.cv.short.summary,
+        skillGroups: texts.cv.short.skillGroups,
+        experience: { ...cvBase.experience, company: texts.cv.short.company, projects: texts.cv.short.experience },
+        courses: [], // the one-page CV leaves courses to the full one
         personalProjects: [],
-        personalHighlights: texts.cv.short.personalHighlights,
-        personalOther: texts.cv.short.personalOther,
+        personalHighlights: [],
+        personalLines: texts.cv.short.personalProjects,
+        educationLines: texts.cv.short.education,
+        languagesLine: texts.cv.short.languages,
       },
     },
   }

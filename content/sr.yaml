@@ -1,8 +1,9 @@
 status:
   eyebrow: "// Novi Sad · otvorena za posao"
   location: Novi Sad, Srbija
-  formats: u kancelariji, hibridno ili na daljinu
-  seeking: Sada živim u Novom Sadu i tražim posao kao full-stack programerka
+  formats: kancelarija / hibridno (Novi Sad, Beograd) ili na daljinu
+  seeking: Razmatram pozicije Full-Stack / Backend (Junior+ / Middle), System / Business Analyst i prakse sa prekvalifikacijom
+  employment: U januaru otvaram preduzetničku radnju i dobijam boravišnu dozvolu, moguć je B2B
 
 languages:
   - { name: ruski, level: maternji }
@@ -11,7 +12,7 @@ languages:
   - { name: francuski, level: A1 }
 
 experience:
-  company: { site: Mobilni operater, cv: "Mobilni operater (telekom), Rusija" }
+  company: { site: Mobilni operater (naziv na zahtev), cv: "Mobilni operater, telekom (naziv na zahtev)" }
   role: { site: Softverski inženjer (1. kategorija), cv: Softverski inženjer (1. kategorija) }
   description:
     site: "Glavni projekat — korporativna platforma za upravljanje koju zaposleni u kompaniji koriste svakog dana. Takođe sistem za masovne SMS kampanje, CDR streaming parser i podrška za legacy sisteme."
@@ -37,10 +38,10 @@ experience:
         - site: "Stek: Node.js, TypeScript, Express, PostgreSQL."
         - "Zamenila sam ručnu obradu: otpremanje fajla preko HTTP-a, strimovanje red po red (readStream + readline), fajlovi sa milionima redova bez učitavanja u memoriju."
         - Grupni parametrizovani INSERT po 1.000 redova u okviru PostgreSQL ograničenja od 65.535 parametara, commit na svakih 20 paketa, ROLLBACK pri grešci.
-        - Automatsko kreiranje tabele i kolona koje nedostaju, tok fajlova actual → history / failed, zaštita od paralelne obrade.
+        - Automatsko kreiranje tabele i kolona koje nedostaju, obrađeni fajlovi se premeštaju u arhivu, a neuspeli u posebnu fasciklu, zaštita od paralelne obrade.
     - title: Legacy sistemi i podrška
       bullets:
-        - "Sajt, interne veb-aplikacije i skripte: PHP/Laravel, C#, Vue.js, React."
+        - "Sajt, interne veb-aplikacije i skripte: PHP/Laravel, C#, Vue.js, React (dopunjavala internu biblioteku komponenti kompanije novim komponentama za nove stranice), stilizovanje u Sass/SCSS-u i Bootstrap-u, build u Webpack-u."
         - Otklanjanje bezbednosnih ranjivosti u legacy kodu.
         - Analiza i otklanjanje incidenata u produkciji.
         - "Pomoćni alati na Node.js-u: generisanje internih dopisa (bonusi, odmori) po DOCX šablonima i Excel dokumenata po zadatim parametrima."
@@ -69,7 +70,7 @@ courses:
 
 cv:
   name: Elena Duka
-  title: Full-Stack programerka · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
+  title: Full-Stack / Backend programerka (Node.js, NestJS, Next.js) · sistemska analitičarka
   location: "{status.location} · {status.formats}"
   fileName: { full: Elena_Duka_CV_sr.pdf, short: Elena_Duka_CV_kratko_sr.pdf }
   present: danas
@@ -88,15 +89,15 @@ cv:
     Radim autentifikaciju i pristup zasnovan na ulogama, pažljivo validiram ulazne podatke i obrađujem greške,
     radim sa SQL i NoSQL bazama, radim code review, pišem testove i održavam dokumentaciju ažurnom. {status.seeking}.
   skillGroups:
-    - { label: Jezici i frejmvorci, value: "TypeScript, JavaScript, Node.js, NestJS, Express, Next.js, React, Vue.js" }
+    - { label: Jezici i frejmvorci, value: "TypeScript, JavaScript, Node.js, NestJS, Express, hapi.js · Next.js, React, Vue.js, HTML, CSS, Sass/SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js" }
     - { label: Baze podataka, value: "PostgreSQL, Oracle (PL/SQL), MongoDB, MariaDB, Redis · Prisma, TypeORM, Mongoose" }
-    - { label: Razmena poruka i real-time, value: "RabbitMQ, WebSockets, pozadinski zadaci, event-driven arhitektura" }
+    - { label: Razmena poruka i real-time, value: "RabbitMQ, WebSockets, SMPP, pozadinski zadaci, event-driven arhitektura" }
     - { label: DevOps, value: "Docker, Nginx, Linux (Ubuntu, Debian), CI/CD (GitHub Actions, GitLab CI), Bash, AWS S3" }
     - { label: Testiranje i dokumentacija, value: "Jest, Swagger/OpenAPI" }
     - { label: Dizajn, value: "Adobe Photoshop, Krita, Figma (osnovno) · kartice proizvoda i infografike, baneri, landing stranice, ilustracije, prezentacije" }
     - { label: Marketing (praktični kursevi), value: "prodajni levak, analiza ciljne publike, strategija sadržaja" }
     - { label: Radila sam i sa, value: "PHP/Laravel, C#, React Native, Flutter/Dart, Python" }
-    - { label: Alati i AI, value: "Git · agentski AI alati (Claude Code) za automatizaciju procesa i brže prototipovanje" }
+    - { label: Alati i AI, value: "Git · Claude Code, Cursor · integracija lokalnog LLM-a (Qwen2.5-7B)" }
   personalProjects:
     - title: LangLib – aplikacija za učenje jezika
       summary: Alat za učenje stranih jezika
@@ -105,6 +106,10 @@ cv:
         - Redis za idempotentnost plaćanja, upravljanje cron zastavicama i infrastrukturu rang-liste (sorted sets).
         - RabbitMQ redovi zadataka za pozadinsku obradu podataka.
         - Kontejnerizacija svih servisa u Dockeru za deploy i skaliranje.
+      siteBullets:
+        - "Arhitektura od nule: baza podataka, API, UI."
+        - "Redis za idempotentnost plaćanja i rang-liste."
+        - "RabbitMQ redovi; svi servisi u Docker-u."
       techStack: "Tehnologije: Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker"
     - title: Vizuelni roman
       summary: Projekat igre
@@ -123,7 +128,18 @@ cv:
         - Python mikroservis za moderaciju sadržaja (detekcija eksplicitnog sadržaja pri otpremanju).
         - Pozadinski Node.js worker za asinhronu obradu.
         - AWS S3 za skladištenje slika u oblaku.
+      siteBullets:
+        - "Flutter klijent sa foto-editorom i feed-om preporuka; NestJS backend."
+        - "Python servisi za obradu slika i moderaciju eksplicitnog sadržaja."
+        - "Node.js pozadinski worker; slike u AWS S3."
       techStack: "Tehnologije: Flutter/Dart, NestJS, Node.js, Python, AWS S3, Docker"
+    - title: 3D portfolio
+      summary: Sajt-portfolio u Three.js-u sa interfejsom na tri jezika
+      bullets:
+        - "3D scena u Three.js-u: kristalna mačka silazi niz spiralne stepenice dok skroluješ, sjaj i postobrada u šejderima."
+        - Sadržaj na engleskom, srpskom i ruskom je u YAML fajlovima; iz istih podataka se prave PDF biografije.
+        - "Responzivan raspored: na telefonu 3D scena radi kao pozadina ispod sadržaja."
+      techStack: "Tehnologije: Vue 3, TypeScript, Three.js, Vite"
     - title: Telegram botovi
       bullets:
         - Bot za upoznavanje sa upitnicima i spajanjem parova.
@@ -153,14 +169,44 @@ cv:
         - Baza podataka za upravljanje proizvodima i porudžbinama.
       techStack: "Tehnologije: React, SQLite"
   short:
-    personalHighlights:
-      - title: LangLib – platforma za učenje jezika
-        note: "Full-stack platforma za učenje jezika: plaćanja, idempotentnost, pretraga sličnih reči. Next.js, NestJS, MongoDB, Redis, RabbitMQ."
-      - title: Vizuelni roman
-        note: Projekat igre sa lokalnim LLM-om (Qwen2.5-7B preko llama-server) koji generiše jedinstvene dijaloge likova.
-      - title: Mobilna aplikacija za rad sa slikama
-        note: Flutter klijent sa foto-editorom, NestJS bekend, Python servisi za obradu slika i moderaciju sadržaja.
-    personalOther: Napravila sam i kviz-kartice za učenje jezika (React Native), Telegram botove (upoznavanje, traženje posla), bot-igru za VKontakte i dva diplomska rada – korporativni mesindžer i internet prodavnicu nakita.
+    title: "Full-Stack / Backend programerka (Node.js, NestJS, Next.js) · sistemska analitičarka"
+    location: "{status.location} · boravišna dozvola od januara 2027, moguć B2B · {status.formats}"
+    summary: "Full-stack programerka sa {yearsText} iskustva u telekom produkciji. U mobilnom operateru sam projektovala model podataka i napravila glavnu korporativnu platformu: NestJS jezgro sa {n.modules} modula, mikroservise za četiri baze podataka i Active Directory i Next.js interfejs koji zaposleni koriste svaki dan. Održavala sam je u produkciji uz {n.requests} zahteva pretplatnika i 1.300+ SMS poruka dnevno. Radim kroz ceo stek: SQL i PL/SQL, REST API, RBAC i audit logovi, RabbitMQ, Docker i Nginx na Linuxu. {status.seeking}."
+    skillGroups:
+      - { label: "Frontend", value: "React, Next.js, TypeScript, JavaScript, Redux, Vue.js, HTML, CSS, Sass / SCSS, Tailwind CSS, Bootstrap, Webpack, Three.js / WebGL, responzivan UI" }
+      - { label: "Backend", value: "Node.js, NestJS, Express, hapi.js, REST API, mikroservisi, RabbitMQ, SMPP, Active Directory autentifikacija, RBAC" }
+      - { label: "Baze podataka", value: "PostgreSQL, Oracle (PL/SQL), MariaDB, MongoDB, Redis · modelovanje podataka, optimizacija upita · TypeORM, Prisma, Mongoose" }
+      - { label: "DevOps i kvalitet", value: "Docker, Nginx, Linux, Bash, CI/CD (GitHub Actions, GitLab CI), AWS S3 · Git, Jest, Swagger / OpenAPI" }
+      - { label: "Takođe", value: "Python, FastAPI, C#, PHP/Laravel, Flutter, integracija lokalnih LLM-ova" }
+    company: "Mobilni operater, telekom (naziv na zahtev)"
+    experience:
+      - title: "Korporativna platforma za upravljanje (glavni projekat)"
+        bullets:
+          - "Projektovala sam model podataka i napravila NestJS jezgro ({n.modules} modula, MongoDB) i mikroservise koji povezuju PostgreSQL, MariaDB, Oracle i Active Directory (hapi.js)."
+          - "Napravila sam Next.js interfejs koji zaposleni koriste svaki dan: zahtevi, SMS, razmena podataka između odeljenja, izvozi; RBAC, audit log, validacija ulaza, centralizovana obrada grešaka."
+          - "Održavala sam stabilnost platforme u produkciji uz {n.requests} zahteva pretplatnika dnevno: optimizacija TypeORM upita i automatsko ponovno povezivanje posle prekida veze sa bazom."
+          - "Napravila sam SMS preko SMPP-a (slanje, prijem, dvosmerna razmena) sa RabbitMQ consumer-om za svaki modul: {n.smsOut} odlaznih i {n.smsIn} dolaznih poruka dnevno."
+          - "Pisala sam C# mikroservise za zakazane izveštaje na email i prikupljanje logova; servise sam deploy-ovala sa Docker-om i Nginx-om na Linuxu."
+          - "Radila sam code review, pisala dokumentaciju i bila mentorka mlađim programerima; dobila sam nagradu kompanije za ključne module."
+      - title: "Sistem za masovne SMS kampanje"
+        bullets:
+          - "Napravila sam praćenje kampanja uživo preko WebSockets-a, admin panel i zakazanu (cron) sinhronizaciju brojeva sa portalom (Next.js, NestJS, PostgreSQL)."
+      - title: "Streaming parser za CDR (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser"
+        bullets:
+          - "Ručnu obradu telekom fajlova od više miliona redova zamenila sam otpremanjem i strimingom red po red, bez učitavanja celog fajla u memoriju."
+          - "Parametrizovani batch INSERT-i od 1.000 redova (u okviru PostgreSQL limita od 65.535 parametara), commit na svakih 20 paketa, rollback pri grešci, automatsko kreiranje tabele; obrađeni fajlovi idu u arhivu, a neuspeli u posebnu fasciklu."
+      - title: "Legacy sistemi i podrška"
+        bullets:
+          - "Podrška sajtu, internim veb-aplikacijama i skriptama (PHP/Laravel, C#, Vue.js, React; dopunjavala sam internu biblioteku komponenti kompanije za nove stranice): refaktorisanje, bezbednosne ispravke i incidenti u produkciji; Node.js alati koji generišu DOCX i Excel fajlove iz šablona."
+    personalProjects:
+      - "LangLib – platforma za učenje jezika: online plaćanje sa Redis idempotentnošću i bezbednim ponavljanjem, RabbitMQ pozadinski zadaci, svi servisi u Docker-u (Next.js, NestJS, MongoDB, Redis, RabbitMQ)."
+      - "vibe. – moodboard veb-aplikacija za ljude i brendove: foto „vajbovi“ sa stikerima i pokretom, feed, kolekcije i paleta boja iz fotografije (NestJS, Python)."
+      - "Vizuelni roman – igra u kojoj lokalni LLM (Qwen2.5-7B na llama-server-u) piše dijaloge likova preko backend API-ja."
+      - "Portfolio – 3D sajt u Three.js / WebGL-u sa sopstvenim šejderima i interfejsom na EN / RU / SR: sakitsudzukeru.github.io/my-profile."
+    education:
+      - "Osnovne studije (B.Sc.), softversko inženjerstvo – Državni univerzitet „V. Dalj“ · 2024"
+      - "Tehničar-programer (diploma sa odlikom) – Koledž Državnog univerziteta „V. Dalj“ · 2022"
+    languages: "Ruski – maternji · Engleski – B2 · Srpski – A1, pohađam kurs · Francuski – A1"
 
 site:
   logo: { base: D., accent: Elena }
@@ -291,3 +337,58 @@ site:
     timeLabel: vreme
     gameOverText: vreme je isteklo!
     restartHint: dodir — ponovo
+  crystal:
+    role: Full-Stack / Backend programerka · sistemska analitičarka · Novi Sad
+    catHint: Zadrži kursor na jednom mestu i mačka će doći.
+    scrollHint: SKROLUJ NADOLE ↓
+    loading: ELENA DUKA · PORTFOLIO
+    skip: PRESKOČI
+    effects: Vizuelni efekti
+    nav: { experience: Iskustvo, skills: Veštine, projects: Projekti, contact: Kontakt }
+    mobile:
+      status: Otvorena za posao
+      role: Full-stack programerka · Novi Sad
+      lead: "{yearsText} razvijam telekom platforme na Node.js-u, NestJS-u i Next.js-u."
+      downloadCv: Preuzmi CV ↓
+      contact: Kontakt
+      menu: Meni
+      close: Zatvori
+      language: Jezik
+      effects: Efekti
+      mainProject: GLAVNI PROJEKAT
+      mainBullets:
+        - "NestJS jezgro: {n.modules} modula, 4 baze podataka i Active Directory"
+        - Next.js interfejs sa RBAC-om i audit logom
+        - "SMS preko SMPP-a i RabbitMQ-a: {n.smsOut} odlaznih i {n.smsIn} dolaznih dnevno"
+      skillTabs: { backend: Backend, frontend: Frontend, data: Podaci, devops: DevOps }
+      designMarketing: Dizajn i marketing
+      swipe: prevuci →
+      languagesShort: RU maternji · EN B2 · SR A1 · FR A1
+    experience:
+      showAll: Prikaži sve
+      showLess: Skupi
+      label: 01 · Iskustvo
+      titleBefore: Unutar
+      titleEm: jezgra
+      stats:
+        - { value: "{years}", label: godine }
+        - { value: "{n.modules}", label: modula }
+        - { value: "{n.requests}", label: zahteva/dan }
+    skills:
+      label: 02 · Veštine
+      titleBefore: Alati kojima
+      titleEm: verujem
+    projects:
+      label: 03 · Lični projekti
+      titleBefore: Šta sam
+      titleEm: napravila
+      kicker: LIČNI PROJEKAT
+      sourceLink: Kod na GitHub-u ↗
+      switchHint: ← → drugi projekat
+      screensLabel: snimka · dodirni za prikaz
+      screenshots: Snimci ekrana
+    contact:
+      label: 04 · Kontakt
+      titleBefore: Hajde da napravimo
+      titleEm: nešto
+      copyright: © 2026 Elena Duka · Novi Sad

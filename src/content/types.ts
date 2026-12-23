@@ -109,7 +109,76 @@ export interface SkillGroup {
   tiles: string[]
 }
 
+interface CrystalSectionTitle {
+  label: string
+  titleBefore: string
+  titleEm: string
+}
+
+/** A job project in the experience section. */
+export interface CrystalJobProject {
+  title: string
+  tags?: string
+  note?: string
+  stack: string[]
+  bullets: string[]
+  github?: string
+}
+
+/** A personal project: list entry, detail card and a 3D card on the orbit. */
+export interface CrystalProject {
+  name: string
+  title: string
+  kicker: string
+  summary?: string
+  bullets: string[]
+  stack: string[]
+  github?: string
+  images: string[]
+  portrait: boolean
+}
+
+/** Texts and data of the 3D crystal-cat page, built from the CV content. */
+export interface CrystalContent {
+  firstName: string
+  lastName: string
+  role: string
+  summary: string
+  catHint: string
+  scrollHint: string
+  loading: string
+  skip: string
+  effects: string
+  location: string
+  /** How a contract can be made (sole proprietor, residence permit, B2B). */
+  employment: string
+  languages: string
+  nav: { experience: string; skills: string; projects: string; contact: string }
+  experience: CrystalSectionTitle & {
+    stats: { value: string; label: string }[]
+    showAll: string
+    showLess: string
+    period: string
+    role: string
+    company: string
+    description: string
+    projects: CrystalJobProject[]
+  }
+  skills: CrystalSectionTitle & {
+    groups: { label: string; value: string }[]
+    /** Phone: chips per tab, plus the side groups that open on tap. */
+    tiles: { backend: string[]; frontend: string[]; data: string[]; devops: string[] }
+    also: { label: string; value: string } | null
+    side: { label: string; value: string }[]
+  }
+  projects: CrystalSectionTitle & { sourceLink: string; screenshots: string; switchHint: string; screensLabel: string; items: CrystalProject[] }
+  contact: CrystalSectionTitle & { copyright: string }
+  mobile: import('./schema.ts').CrystalMobileTexts
+  links: { email: string; github: string; linkedin: string; instagram: string }
+}
+
 export interface SiteContent {
+  crystal: CrystalContent
   navLinks: NavLink[]
   socialLinks: SocialLink[]
   logo: { base: string; accent: string }

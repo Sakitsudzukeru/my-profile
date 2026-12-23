@@ -14,6 +14,14 @@ const locales = { en: enYaml, sr: srYaml, ru: ruYaml } as Record<Locale, LocaleD
 const base = import.meta.env.BASE_URL
 const SKILL_GROUPS: SkillGroupKey[] = ['backend', 'frontend', 'mobile', 'data', 'devops', 'design']
 
+/** The site keeps the full-stack groups up front and folds side skills into one group at the end. */
+function siteSkillGroups(groups: { label: string; value: string }[], fold?: { secondary: number[]; into: number }) {
+  if (!fold || !groups[fold.into]) return groups
+  const extra = fold.secondary.filter((i) => groups[i]).map((i) => `${groups[i].label}: ${groups[i].value}`)
+  const merged = { ...groups[fold.into], value: [groups[fold.into].value, ...extra].join(' · ') }
+  return [...groups.filter((_, i) => i !== fold.into && !fold.secondary.includes(i)), merged]
+}
+
 export function buildContent(locale: Locale): SiteContent {
   const resolved = resolveContent(profile, locales[locale], locale)
   const t = resolved.texts.site
@@ -30,7 +38,77 @@ export function buildContent(locale: Locale): SiteContent {
     ...extra,
   })
 
+  const c = t.crystal
+  const [firstName, ...rest] = resolved.texts.cv.name.split(' ')
+  const cv = resolved.cv.full
+  const job = resolved.timeline[0]
+  const crystal: SiteContent['crystal'] = {
+    firstName,
+    lastName: rest.join(' '),
+    role: c.role,
+    summary: cv.summary,
+    catHint: c.catHint,
+    scrollHint: c.scrollHint,
+    loading: c.loading,
+    skip: c.skip,
+    effects: c.effects,
+    location: `${resolved.texts.status.location} · ${resolved.texts.status.formats}`,
+    employment: resolved.texts.status.employment,
+    languages: cv.languagesLine,
+    nav: c.nav,
+    experience: {
+      ...c.experience,
+      period: job.when,
+      role: job.title,
+      company: job.company,
+      description: job.description,
+      projects: job.highlights.map((h, i) => {
+        // "Marketing & Design (course project, …)" → short title + note
+        const [, title = h.label, note] = /^(.+?)\s*\((.+)\)$/.exec(h.label) ?? []
+        // a leading "Stack: A, B, C." bullet becomes tags
+        const stackLine = /^\S{3,6}:\s+(.+?)\.?$/.exec(h.bullets[0] ?? '')
+        return {
+          title,
+          note,
+          stack: stackLine ? stackLine[1].split(/,\s*/) : [],
+          bullets: stackLine ? h.bullets.slice(1) : h.bullets,
+          github: profile.crystal.experience[i]?.github,
+          tags: profile.crystal.experience[i]?.tags,
+        }
+      }),
+    },
+    skills: {
+      ...c.skills,
+      groups: siteSkillGroups(cv.skillGroups, profile.crystal.skills),
+      tiles: { backend: profile.skillTiles.backend, frontend: profile.skillTiles.frontend, data: profile.skillTiles.data, devops: profile.skillTiles.devops },
+      also: profile.crystal.skills ? cv.skillGroups[profile.crystal.skills.into] ?? null : null,
+      side: (profile.crystal.skills?.secondary ?? []).map((i) => cv.skillGroups[i]).filter(Boolean),
+    },
+    projects: {
+      ...c.projects,
+      items: cv.personalProjects.map((p, i) => {
+        const extra = profile.crystal.projects[i] ?? {}
+        return {
+          name: extra.name ?? p.title.split(' – ')[0],
+          title: p.title,
+          kicker: (p.status ?? c.projects.kicker).toUpperCase(),
+          summary: p.summary,
+          bullets: p.siteBullets ?? p.bullets,
+          // "Tech stack: React, SQLite" → ["React", "SQLite"]
+          stack: p.techStack.replace(/^[^:]*:\s*/, '').split(/,\s*/),
+          github: extra.github,
+          images: (extra.images ?? []).map((file) => `${base}${file}`),
+          portrait: !!extra.portrait,
+        }
+      }),
+    },
+    contact: c.contact,
+    mobile: c.mobile,
+    links: { email: contacts.email, github: contacts.github, linkedin: contacts.linkedin, instagram: contacts.instagram },
+  }
+
   return {
+    crystal,
     navLinks: [
       { href: '#about', label: t.nav.about },
       { href: '#work', label: t.nav.work },
