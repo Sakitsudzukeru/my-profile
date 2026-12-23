@@ -7,13 +7,13 @@ status:
 languages:
   - { name: Russian, level: native }
   - { name: English, level: B2 (actively improving) }
-  - { name: Serbian, level: "A1, learning" }
+  - { name: Serbian, level: "A1, taking a course" }
 
 experience:
   company: { site: Mobile Operator, cv: "Mobile operator (telecom), Russia" }
   role: { site: Software Engineer (1st category), cv: Software Engineer (1st category) }
   description:
-    site: "Main developer of the corporate platform. Built and maintained corporate systems: from ground-up architecture to high-load services and legacy support."
+    site: "Main project: a corporate management platform that company staff use every day. Also a mass SMS campaign system, a CDR streaming parser and legacy system support."
   projects:
     - title: { site: Corporate Management Platform, cv: Corporate Management Platform (main project) }
       bullets:
@@ -81,9 +81,9 @@ cv:
     languages: LANGUAGES
     courses: Courses & certificates
   summary: >-
-    Full-stack developer with {years} years of experience at a mobile operator. I was the main developer
-    of a corporate platform that company staff use every day: I designed the data model, built the APIs
-    in Node.js and NestJS and the interface in Next.js and React, and maintained it in production.
+    Full-stack developer with {years} years of experience at a mobile operator. My main project was
+    a corporate platform that company staff use every day: I designed the data model, built the APIs
+    in Node.js and NestJS and the interface in Next.js, and maintained it in production.
     I build authentication and role-based access, validate input and handle errors carefully, work with
     SQL and NoSQL databases, review code, write tests and keep documentation up to date. {status.seeking}.
   skillGroups:

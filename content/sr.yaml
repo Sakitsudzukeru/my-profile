@@ -7,13 +7,13 @@ status:
 languages:
   - { name: ruski, level: maternji }
   - { name: engleski, level: B2 (aktivno usavršavam) }
-  - { name: srpski, level: "A1, učim" }
+  - { name: srpski, level: "A1, pohađam kurs" }
 
 experience:
   company: { site: Mobilni operater, cv: "Mobilni operater (telekom), Rusija" }
   role: { site: Softverski inženjer (1. kategorija), cv: Softverski inženjer (1. kategorija) }
   description:
-    site: "Glavna programerka korporativne platforme. Razvijala sam i održavala korporativne sisteme: od arhitekture od nule do servisa pod velikim opterećenjem i podrške za legacy sisteme."
+    site: "Glavni projekat — korporativna platforma za upravljanje koju zaposleni u kompaniji koriste svakog dana. Takođe sistem za masovne SMS kampanje, CDR streaming parser i podrška za legacy sisteme."
   projects:
     - title: { site: Korporativna platforma za upravljanje, cv: Korporativna platforma za upravljanje (glavni projekat) }
       bullets:
@@ -81,9 +81,9 @@ cv:
     languages: JEZICI
     courses: Kursevi i sertifikati
   summary: >-
-    Full-stack programerka sa {yearsText} iskustva u mobilnom operateru. Bila sam glavna programerka
-    korporativne platforme koju zaposleni u kompaniji koriste svakog dana: projektovala sam model podataka,
-    napravila API u Node.js i NestJS i interfejs u Next.js i React, i održavala platformu u produkciji.
+    Full-stack programerka sa {yearsText} iskustva u mobilnom operateru. Moj glavni projekat bila je
+    korporativna platforma koju zaposleni u kompaniji koriste svakog dana: projektovala sam model podataka,
+    napravila API u Node.js i NestJS i interfejs u Next.js, i održavala platformu u produkciji.
     Radim autentifikaciju i pristup zasnovan na ulogama, pažljivo validiram ulazne podatke i obrađujem greške,
     radim sa SQL i NoSQL bazama, radim code review, pišem testove i održavam dokumentaciju ažurnom. {status.seeking}.
   skillGroups:
