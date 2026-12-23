@@ -1,10 +1,3 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# Srpski tekstovi (latinica) za sajt i PDF CV. Struktura mora da prati en.yaml
-# (isti ključevi, isti broj stavki) — `npm run check` to proverava.
-# Zamene ({years}, {status.…} itd.) i sintaksa site/cv opisane su na vrhu ru.yaml.
-# ─────────────────────────────────────────────────────────────────────────────
-
-# ── STATUS: gde živim i šta tražim.
 status:
   eyebrow: "// Novi Sad · otvorena za posao"
   location: Novi Sad, Srbija
@@ -16,60 +9,40 @@ languages:
   - { name: engleski, level: B2 (aktivno usavršavam) }
   - { name: srpski, level: "A1, učim" }
 
-# ── ISKUSTVO: zajedničko za sajt i PDF.
 experience:
   company: { site: Mobilni operater, cv: "Mobilni operater (telekom), Rusija" }
   role: { site: Softverski inženjer (1. kategorija), cv: Softverski inženjer (1. kategorija) }
   description:
     site: "Glavna programerka korporativne platforme. Razvijala sam i održavala korporativne sisteme: od arhitekture od nule do servisa pod velikim opterećenjem i podrške za legacy sisteme."
   projects:
-    - title: { site: Korporativna platforma za upravljanje, cv: Korporativna platforma za upravljanje — glavna programerka }
+    - title: { site: Korporativna platforma za upravljanje, cv: Korporativna platforma za upravljanje (glavni projekat) }
       bullets:
-        - site: Projektovala sam kompletnu arhitekturu od nule (od šeme baze do UI/UX).
-          cv: "Projektovala sam i razvila korporativnu platformu od nule ({n.modules} modula, mikroservisi): od šeme baze podataka do bekenda i UI/UX."
-        - site: "Modul za dvosmerne SMS poruke: odlazna obaveštenja + obrada dolaznih ({n.smsOut}/{n.smsIn} dnevno)."
-          cv: Razvila sam modul za dvosmerne SMS poruke koji obrađuje {n.smsOut} odlaznih i {n.smsIn} dolaznih poruka dnevno.
-        - site: "Obrada zahteva: {n.requests}/dan sa automatskim rutiranjem i praćenjem statusa."
-          cv: Automatizovala sam rutiranje i praćenje statusa za {n.requests} zahteva klijenata dnevno.
-        - site: Autorizacija između mikroservisa; optimizacija upita u Oracle, PostgreSQL i MongoDB.
-          cv: Implementirala sam autorizaciju između mikroservisa i optimizovala upite u Oracle, PostgreSQL i MongoDB.
-        - site: "Servis za prijavu preko Active Directory: pristup zasnovan na ulogama i dnevnik aktivnosti korisnika; validacija ulaznih podataka i jasna obrada grešaka u svim API-jima."
-          cv: Razvila sam servis za prijavu preko Active Directory sa pristupom zasnovanim na ulogama i dnevnikom aktivnosti korisnika; dodala sam validaciju ulaznih podataka i jasnu obradu grešaka u svim API-jima.
-        - site: Složeni SQL i PL/SQL blokovi nad velikim povezanim tabelama za pretragu, grupna ažuriranja i izveštaje.
-          cv: Pisala sam složene SQL upite i PL/SQL blokove za pretragu, grupna ažuriranja i izveštaje nad velikim povezanim tabelama.
-        - site: Code review, tehnička dokumentacija i mentorstvo mlađim programerima.
-          cv: Radila sam code review, pisala dokumentaciju i bila mentorka mlađim programerima.
-        - site: Dobila sam priznanje kompanije za implementaciju modula portala.
-          cv: Dobila sam nagradu kompanije za uvođenje ključnih modula platforme.
-    - title: { site: CDR Streaming Parser, cv: CDR Streaming Parser }
+        - "Arhitektura: jezgro na NestJS-u ({n.modules} modula, MongoDB) i zasebni mikroservisi: adapteri ka eksternim bazama (PostgreSQL, MariaDB, Oracle), autentifikacija preko Active Directory (hapi.js), izveštavanje i prikupljanje logova (C#)."
+        - Pristup eksternim bazama preko TypeORM-a, optimizacija upita, automatsko ponovno povezivanje pri prekidu veze.
+        - "Frontend na Next.js-u: moduli za zahteve pretplatnika, SMS, razmenu podataka između odeljenja, izvoze, podešavanja i rad sa internim i tehničkim podacima."
+        - RBAC, dnevnik aktivnosti korisnika (audit log), validacija ulaznih podataka, centralizovana obrada grešaka.
+        - "SMS preko SMPP-a: moduli za slanje, prijem i dvosmernu razmenu; dolazne poruke preko RabbitMQ-a sa zasebnim consumer-om za svaki modul. {n.smsOut} odlaznih i {n.smsIn} dolaznih SMS poruka dnevno."
+        - "Mikroservis za izveštaje (C#): generisanje izveštaja po rasporedu, slanje na email, pokretanje iz portala."
+        - Mikroservis za prikupljanje i obradu logova (C#) za velike količine podataka.
+        - "DevOps: deploy servisa u Dockeru, Nginx (reverse proxy), administracija Linux servera, Bash skripte za automatizaciju."
+        - "{n.requests} zahteva pretplatnika dnevno, podrška u produkciji, code review, dokumentacija, mentorstvo mlađim programerima. Nagrada kompanije za ključne module."
+    - title: { site: Sistem za masovne SMS kampanje, cv: "Sistem za masovne SMS kampanje (Next.js, NestJS, PostgreSQL)" }
       bullets:
-        - Obrađuje fajlove sa milionima redova jedan po jedan, uz nisku i stabilnu potrošnju memorije.
-        - Čitanje u delovima (chunked) za obradu velikih fajlova bez učitavanja celog fajla u memoriju.
-        - Grupni (batched) upisi u PostgreSQL, sa veličinom paketa u okviru ograničenja broja parametara upita.
-    - title: { site: Sistem za masovne SMS kampanje, cv: Sistem za upravljanje masovnim SMS kampanjama }
+        - site: "Stek: Next.js, NestJS, PostgreSQL."
+        - "Veb-interfejs: prikaz toka kampanja u realnom vremenu (WebSockets), admin panel."
+        - Sinhronizacija brojeva između portala i sistema za kampanje po rasporedu (cron).
+    - title: { site: CDR Streaming Parser, cv: "CDR Streaming Parser (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser" }
       bullets:
-        - site: SPA sa praćenjem statusa kampanja u realnom vremenu preko WebSockets.
-          cv: Razvila sam SPA sa statusom kampanja u realnom vremenu preko WebSockets i admin panel za praćenje i upravljanje.
-        - site: Admin panel za praćenje i upravljanje kampanjama.
-        - site: Modul za sinhronizaciju više baza podataka sa detekcijom promena (eventual consistency).
-          cv: Implementirala sam sinhronizaciju više baza podataka sa praćenjem promena (eventual consistency).
-    - title: Mikroservisi za obradu podataka
+        - site: "Stek: Node.js, TypeScript, Express, PostgreSQL."
+        - "Zamenila sam ručnu obradu: otpremanje fajla preko HTTP-a, strimovanje red po red (readStream + readline), fajlovi sa milionima redova bez učitavanja u memoriju."
+        - Grupni parametrizovani INSERT po 1.000 redova u okviru PostgreSQL ograničenja od 65.535 parametara, commit na svakih 20 paketa, ROLLBACK pri grešci.
+        - Automatsko kreiranje tabele i kolona koje nedostaju, tok fajlova actual → history / failed, zaštita od paralelne obrade.
+    - title: Legacy sistemi i podrška
       bullets:
-        - site: Mikroservisi za obradu JSON, TXT, DOCX i Excel fajlova sa redovima zadataka.
-          cv: Razvila sam mikroservise zasnovane na redovima za obradu JSON, TXT, DOCX i Excel fajlova, generatore dokumenata po šablonima i integracione API-je.
-        - site: Generatori dokumenata po šablonima i integracioni API-ji.
-    - title: { site: DevOps i infrastruktura, cv: DevOps i podrška }
-      bullets:
-        - site: Deploy i održavanje aplikacija u Dockeru (uključujući produkcijski Docker/Nginx/Laravel).
-          cv: Postavljala sam i održavala produkcijske servise u Dockeru sa Nginx reverse proxy-jem; rešavala sam probleme u produkciji (TIME_WAIT, OPcache).
-        - site: Administracija Linux servera (CLI, podešavanje servisa, deploy).
-          cv: Održavala sam i refaktorisala legacy sisteme (PHP/Laravel, C#, Vue.js), ispravljala kritične greške i ranjivosti, pisala Jest unit testove.
-        - site: Nginx kao reverse proxy; otklanjanje incidenata u produkciji (TIME_WAIT, OPcache).
-    - title: { site: Podrška korporativnim sistemima }
-      bullets:
-        - site: "Nove funkcionalnosti + održavanje legacy koda (PHP, Laravel, C#, Vue.js): poslovna logika, debagovanje, ispravke u produkciji."
-        - site: Jest testovi za sprečavanje regresija.
-        - site: Stalna podrška produkcijskim sistemima, refaktorisanje i migracija legacy koda, otklanjanje kritičnih grešaka i ranjivosti.
+        - "Sajt, interne veb-aplikacije i skripte: PHP/Laravel, C#, Vue.js, React."
+        - Otklanjanje bezbednosnih ranjivosti u legacy kodu.
+        - Analiza i otklanjanje incidenata u produkciji.
+        - "Pomoćni alati na Node.js-u: generisanje internih dopisa (bonusi, odmori) po DOCX šablonima i Excel dokumenata po zadatim parametrima."
     - title: { site: "Marketing i dizajn (projekat sa kursa, prodavnica korejske kozmetike)", cv: Marketing i dizajn (projekat sa kursa) }
       summary: { cv: Prodavnica korejske kozmetike }
       bullets:
@@ -93,7 +66,6 @@ courses:
   - text: Kompleksni internet marketing – Redford School, 2023
     shortCv: false
 
-# ── PDF CV
 cv:
   name: Elena Duka
   title: Full-Stack programerka · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
@@ -189,7 +161,6 @@ cv:
         note: Flutter klijent sa foto-editorom, NestJS bekend, Python servisi za obradu slika i moderaciju sadržaja.
     personalOther: Napravila sam i kviz-kartice za učenje jezika (React Native), Telegram botove (upoznavanje, traženje posla), bot-igru za VKontakte i dva diplomska rada – korporativni mesindžer i internet prodavnicu nakita.
 
-# ── SAJT
 site:
   logo: { base: D., accent: Elena }
   cvButtons: { full: CV.PDF ↓, short: CV kratko ↓ }

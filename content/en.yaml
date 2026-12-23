@@ -1,10 +1,3 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# English texts for the site and the PDF resume. This is the reference file:
-# ru.yaml and sr.yaml must have the same keys and number of items (`npm run check`).
-# Placeholders and the site/cv syntax are described at the top of ru.yaml.
-# ─────────────────────────────────────────────────────────────────────────────
-
-# ── STATUS: where I live and what I'm looking for.
 status:
   eyebrow: "// Novi Sad · open to work"
   location: Novi Sad, Serbia
@@ -16,60 +9,40 @@ languages:
   - { name: English, level: B2 (actively improving) }
   - { name: Serbian, level: "A1, learning" }
 
-# ── EXPERIENCE: shared by the site and the PDF.
 experience:
   company: { site: Mobile Operator, cv: "Mobile operator (telecom), Russia" }
   role: { site: Software Engineer (1st category), cv: Software Engineer (1st category) }
   description:
     site: "Main developer of the corporate platform. Built and maintained corporate systems: from ground-up architecture to high-load services and legacy support."
   projects:
-    - title: { site: Corporate Management Platform, cv: Corporate Management Platform — main developer }
+    - title: { site: Corporate Management Platform, cv: Corporate Management Platform (main project) }
       bullets:
-        - site: Designed the full architecture from scratch (DB schema to UI/UX).
-          cv: Designed and built a corporate platform from scratch ({n.modules} modules, microservices), covering DB schema, backend and UI/UX.
-        - site: "Two-way SMS module: outbound + inbound processing ({n.smsOut}/{n.smsIn} daily)."
-          cv: Built a two-way SMS module processing {n.smsOut} outbound and {n.smsIn} inbound messages daily.
-        - site: "Request processing: {n.requests}/day with automatic routing and status tracking."
-          cv: Automated request routing and status tracking for {n.requests} customer requests per day.
-        - site: Auth across microservices; optimized queries across Oracle, PostgreSQL, MongoDB.
-          cv: Implemented authentication across microservices and optimized queries across Oracle, PostgreSQL and MongoDB.
-        - site: "Login service with Active Directory: role-based access and an audit log of user actions; input validation and clear error handling across the APIs."
-          cv: Built a login service with Active Directory, role-based access and an audit log of user actions; added input validation and clear error handling across the APIs.
-        - site: Complex SQL and PL/SQL blocks over large joined tables for search, batch updates, and reporting.
-          cv: Wrote complex SQL and PL/SQL for search, batch updates and reporting over large joined tables.
-        - site: Code review, technical documentation, and mentoring junior developers.
-          cv: Reviewed code, wrote documentation and mentored junior developers.
-        - site: Awarded a company certificate for implementing portal modules.
-          cv: Received a company award for implementing key platform modules.
-    - title: { site: CDR Streaming Parser, cv: CDR Streaming Parser }
+        - "Architecture: NestJS core ({n.modules} modules, MongoDB) plus separate microservices: adapters to external databases (PostgreSQL, MariaDB, Oracle), Active Directory authentication (hapi.js), reporting and log collection (C#)."
+        - Access to external databases via TypeORM, query optimisation, automatic reconnection on dropped connections.
+        - "Next.js frontend: modules for subscriber requests, SMS, data exchange between departments, exports, settings, and internal and technical data."
+        - RBAC, audit log of user actions, input validation, centralised error handling.
+        - "SMS over SMPP: send, receive and two-way modules; inbound messages via RabbitMQ with a separate consumer per module. {n.smsOut} outbound and {n.smsIn} inbound SMS per day."
+        - "Reporting microservice (C#): scheduled report generation, email delivery, launch from the portal."
+        - Log collection and processing microservice (C#) for large data volumes.
+        - "DevOps: services deployed in Docker, Nginx reverse proxy, Linux server administration, Bash automation scripts."
+        - "{n.requests} subscriber requests per day, production support, code review, documentation, mentoring junior developers. Company award for key modules."
+    - title: { site: Mass SMS Campaign System, cv: "Mass SMS Campaign System (Next.js, NestJS, PostgreSQL)" }
       bullets:
-        - Processes multi-million-row files one at a time with low, stable memory.
-        - Chunked reading to stream large files without full in-memory load.
-        - Batched PostgreSQL inserts sized to stay within the query parameter limit.
-    - title: { site: Mass SMS Management System, cv: Mass SMS Management System }
+        - site: "Stack: Next.js, NestJS, PostgreSQL."
+        - "Web interface: real-time campaign progress (WebSockets), admin panel."
+        - Scheduled (cron) phone number sync between the portal and the campaign system.
+    - title: { site: CDR Streaming Parser, cv: "CDR Streaming Parser (Node.js, TypeScript, Express, PostgreSQL) · github.com/Sakitsudzukeru/parser" }
       bullets:
-        - site: SPA with real-time campaign status via WebSockets.
-          cv: Built a SPA with real-time campaign status via WebSockets and an admin panel for monitoring and control.
-        - site: Admin panel for campaign monitoring and control.
-        - site: Multi-database sync with change detection (eventual consistency).
-          cv: Implemented multi-database sync with change detection (eventual consistency).
-    - title: Data Processing Microservices
+        - site: "Stack: Node.js, TypeScript, Express, PostgreSQL."
+        - "Replaced manual processing: file upload over HTTP, line-by-line streaming (readStream + readline) of multi-million-row files without loading them into memory."
+        - Parameterised batch INSERTs of 1,000 rows within the PostgreSQL limit of 65,535 parameters, commit every 20 batches, ROLLBACK on error.
+        - Automatic creation of the table and missing columns, actual → history / failed file flow, protection against parallel processing.
+    - title: Legacy Systems & Support
       bullets:
-        - site: Microservices for JSON, TXT, DOCX, Excel processing with task queues.
-          cv: Developed queue-based microservices for JSON, TXT, DOCX and Excel processing, document template generators and integration APIs.
-        - site: Document template generators and integration APIs.
-    - title: { site: DevOps & Infrastructure, cv: DevOps & Support }
-      bullets:
-        - site: Deployed and maintained apps in Docker (incl. production Docker/Nginx/Laravel).
-          cv: Deployed and maintained production services in Docker with Nginx reverse proxy; debugged production issues (TIME_WAIT, OPcache).
-        - site: Linux server administration and setup (CLI, service config, deployment).
-          cv: Maintained and refactored legacy systems (PHP/Laravel, C#, Vue.js), fixed critical bugs and vulnerabilities, added Jest unit tests.
-        - site: Nginx reverse proxy; debugged production issues (TIME_WAIT, OPcache).
-    - title: { site: Corporate Systems Support }
-      bullets:
-        - site: "New features and legacy maintenance (PHP, Laravel, C#, Vue.js): business logic, debugging, production fixes."
-        - site: Jest unit tests to prevent regressions.
-        - site: Ongoing support, legacy refactoring/migration, critical bug and vulnerability fixes.
+        - "Website, internal web apps and scripts: PHP/Laravel, C#, Vue.js, React."
+        - Fixed security vulnerabilities in legacy code.
+        - Investigated and resolved production incidents.
+        - "Node.js utilities: internal memos (bonuses, vacations) generated from DOCX templates, Excel documents generated from given parameters."
     - title: { site: "Marketing & Design (course project, Korean cosmetics store)", cv: Marketing & Design (course project) }
       summary: { cv: Korean cosmetics store }
       bullets:
@@ -93,7 +66,6 @@ courses:
   - text: Comprehensive Internet Marketing – Redford School, 2023
     shortCv: false
 
-# ── PDF RESUME
 cv:
   name: Elena Duka
   title: Full-Stack Developer · TypeScript · Node.js · NestJS · React · Next.js · SQL / NoSQL
@@ -189,7 +161,6 @@ cv:
         note: Flutter client with a photo editor, NestJS backend, Python services for image processing and content moderation.
     personalOther: Also built language-quiz flashcards (React Native), Telegram bots (dating, job search), a VK game chat bot, and two thesis projects – a corporate messenger and a jewelry online store.
 
-# ── SITE
 site:
   logo: { base: D., accent: Elena }
   cvButtons: { full: CV.PDF ↓, short: CV short ↓ }

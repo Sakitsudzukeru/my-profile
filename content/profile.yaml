@@ -1,19 +1,9 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# Факты, которые не зависят от языка. Тексты лежат в ru.yaml и en.yaml.
-# После правки: `npm run dev` (сайт + PDF) или `npm run check` (только проверка).
-# ─────────────────────────────────────────────────────────────────────────────
-
-# Год и месяц рождения — из них считается {age} / {ageText}.
-# TODO: уточнить месяц (сейчас стоит заглушка, дающая 23 года на декабрь 2026).
 birthMonth: "2003-01"
 
-# Основная работа. Из дат считаются период ("04.2022 — 11.2026") и стаж {years}.
-# Если работаешь сейчас — удали строку `end` (будет «наст. время» / «present»).
 job:
   start: "2022-04"
   end: "2026-11"
 
-# Цифры для текстов: в YAML пишется {n.smsOut} → «1 000+» / «1,000+».
 numbers:
   modules: 17
   smsOut: 1000
@@ -27,17 +17,12 @@ contacts:
   instagram: https://www.instagram.com/sakitsudzukeru/
   site: https://sakitsudzukeru.github.io/my-profile/
 
-# Зимнее оформление (снег + котики в новогодних колпаках):
-#   auto — только в декабре, январе и феврале; on — всегда; off — никогда.
-# Посмотреть в любое время года: открой сайт с ?winter=on
 winterTheme: auto
 
-# Максимум страниц в PDF — сборка упадёт, если резюме разрастётся.
 cvMaxPages:
   full: 3
   short: 2
 
-# Плитки в секции «стек» (подписи групп — в ru.yaml / en.yaml → site.skillGroupLabels).
 skillTiles:
   backend: [TS, Node, Nest, Express, REST API, WebSockets, PHP, Python, "C#"]
   frontend: [React, Next, Vue, Tailwind]
@@ -46,7 +31,6 @@ skillTiles:
   devops: [Docker, Nginx, Linux, CI/CD, AWS S3, Git, Jest, Swagger]
   design: [Photoshop, Krita, Figma]
 
-# Стек и ссылки проектов-витрин (тексты — в site.projects).
 projects:
   langLib:
     stack: [Next.js, NestJS, MongoDB, Redis, RabbitMQ, Node.js, Docker]
@@ -72,7 +56,6 @@ projects:
     stack: [Vue 3, setTimeout, TypeScript]
     github: https://github.com/Sakitsudzukeru/my-profile/blob/main/src/components/game/WhackAMole.vue
 
-# Картинки галереи (файлы в public/). Подписи — в site.gallery.captions, в том же порядке.
 gallery:
   - language-library-landing.png
   - langlib-practice.png
