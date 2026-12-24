@@ -141,9 +141,11 @@ onBeforeUnmount(() => {
   transition: background .4s, padding .4s, backdrop-filter .4s;
 }
 .hdr.solid {
-  padding-top: 14px; padding-bottom: 14px;
-  background: rgba(13,9,15,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(242,201,214,.08);
+  padding-top: 14px; padding-bottom: 30px;
+  background: linear-gradient(180deg, rgba(13,9,15,.86) 55%, rgba(13,9,15,0));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  /* the bar (and its blur) fades out at the bottom: no hard line under the header */
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent);
 }
 .mono { font-family: 'JetBrains Mono', monospace; }
 .logo { text-decoration: none; color: #F4EAF0; font-weight: 200; font-size: 40px; letter-spacing: -0.04em; line-height: 1; }
@@ -175,7 +177,7 @@ onBeforeUnmount(() => {
 
 /* ---------- phone ---------- */
 .hdr.lite { padding: 14px 16px; z-index: 6; }
-.hdr.lite.solid { padding: 10px 16px 18px; background: linear-gradient(180deg, rgba(9,6,11,.92) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 0; }
+.hdr.lite.solid { -webkit-mask-image: none; mask-image: none; padding: 10px 16px 18px; background: linear-gradient(180deg, rgba(9,6,11,.92) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 0; }
 .hdr.lite .logo { font-size: 30px; }
 .burger {
   width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(242,201,214,.28); background: rgba(255,236,246,.05);

@@ -67,6 +67,10 @@ const links = computed(() => [
 const words = (text: string) => text.split(/(\bI\b)/)
 
 const catStill = crystalAsset('a49ba5715648d65a6781cd2009c4ad08')
+// the loading ring shows the tail-swishing cat; its 15 frames (every second one) are fetched first, before the scene
+// and any other cat frame
+const introCat = crystalAsset('tl00')
+if (typeof window !== 'undefined') for (let i = 2; i < 30; i += 2) new Image().src = crystalAsset('tl' + String(i).padStart(2, '0'))
 const lightbox = ref<number | null>(null)
 
 const root = ref<HTMLElement | null>(null)
@@ -113,9 +117,11 @@ function onKey(e: KeyboardEvent) {
 // phone: the stairs and the cat are a fixed backdrop. While text covers the band where the
 // landing sits, the backdrop dims, so the cat never stands on top of a paragraph.
 const covered = ref(false)
+// until the scene has mounted (or failed), the phone also shows the loading ring, so it is there from the first paint
+const pending = ref(true)
 function onCover() {
   if (!lite.value || !gl.value) { covered.value = false; return }
-  const h = window.innerHeight, top = h * 0.1, bottom = h * 0.45
+  const h = window.innerHeight, top = h * 0.08, bottom = h * 0.36
   covered.value = [...document.querySelectorAll<HTMLElement>('.m-sec')].some((el) => {
     const r = el.getBoundingClientRect()
     return r.top < bottom && r.bottom > top
@@ -139,6 +145,7 @@ onMounted(async () => {
     onSelectProject: (i) => (active.value = i),
   })
   gl.value = !!ctrl
+  pending.value = false
   if (!ctrl) setLite(true) // no WebGL: fall back to the static layout
 })
 
@@ -159,7 +166,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="cw" :class="{ lite, gl, covered }">
+  <div ref="root" class="cw" :class="{ lite, gl, covered, pending }">
     <div class="layer-gl" aria-hidden="true">
       <div data-stage class="stage"><canvas data-gl class="gl"></canvas></div>
     </div>
@@ -464,13 +471,16 @@ onBeforeUnmount(() => {
             </svg>
             <div class="intro-pool"></div>
           </div>
-          <img data-icat alt="" class="intro-cat" />
           <div class="mono intro-pct" data-pct>00</div>
           <div class="mono intro-label" data-ifade>{{ c.loading }}</div>
           <button data-skip class="mono intro-skip" data-ifade>{{ c.skip }}</button>
         </div>
       </div>
     </div>
+
+    <!-- the intro cat sits outside the veil's layers: no stacking context between it and the page,
+         so mix-blend-mode: screen blends with the scene itself and its black never shows, even mid-leap -->
+    <img data-icat alt="" class="intro-cat" :src="introCat" fetchpriority="high" />
 
     <Lightbox
       v-if="lightbox !== null"
@@ -523,20 +533,27 @@ onBeforeUnmount(() => {
 
 /* ---------- layers ---------- */
 .layer-gl { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.stage { position: sticky; top: 0; width: 100%; height: min(100vh, 960px); }
+.stage { position: sticky; top: 0; width: 100%; height: 100vh; }
 .gl { display: block; width: 100%; height: 100%; }
 .layer-text { position: relative; z-index: 1; pointer-events: none; }
 .layer-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 
 .sec { position: relative; z-index: auto; padding: 0; scroll-margin-top: 0; }
-.sec-hero { height: 1100px; }
-.sec-exp { height: 1500px; }
-.sec-skills { height: 1200px; }
-.sec-projects { height: 1700px; }
-.sec-contact { height: 1060px; }
-.stick { position: sticky; top: 0; height: min(100vh, 960px); will-change: opacity; }
+/* one screen of sticky scene plus the scroll each section dwells for (same as before at 900px tall) */
+.sec-hero { height: calc(100vh + 200px); }
+.sec-exp { height: calc(100vh + 600px); }
+.sec-skills { height: calc(100vh + 300px); }
+.sec-projects { height: calc(100vh + 800px); }
+.sec-contact { height: calc(100vh + 160px); }
+.stick { position: sticky; top: 0; height: 100vh; will-change: opacity; }
+@media (max-width: 900px) { .stage, .stick { height: 100svh; } }
 
-.scrim { position: absolute; inset: 0; pointer-events: none; }
+/* the shade dissolves over its last ~240px, so there is never a hard line where it ends */
+.scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 240px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 240px), transparent 100%);
+}
 .scrim-hero { background: linear-gradient(25deg, rgba(13,9,15,.95) 0%, rgba(13,9,15,.75) 35%, rgba(13,9,15,0) 60%); }
 .scrim-left { background: linear-gradient(90deg, rgba(13,9,15,.96) 0%, rgba(13,9,15,.9) 34%, rgba(13,9,15,.45) 44%, rgba(13,9,15,0) 54%); }
 /* experience: the job card on the right sits over the arch and the cat, so it gets its own dark side */
@@ -661,7 +678,11 @@ onBeforeUnmount(() => {
 .intro-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .intro-ring-glow { filter: drop-shadow(0 0 3px rgba(242,201,214,.8)); }
 .intro-pool { position: absolute; left: 22%; right: 22%; bottom: 17%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(242,201,214,.22), rgba(0,0,0,0)); }
-.intro-cat { position: absolute; left: 50%; top: 52%; height: 200px; width: auto; transform: translate(-50%, -100%); opacity: 0; will-change: transform, opacity; }
+/* same spot and size the script gives the sitting cat, so it is there from the first paint */
+.intro-cat {
+  position: fixed; z-index: 8; pointer-events: none; left: 50%; top: calc(52% + min(46vh, 420px) * .33); height: calc(min(46vh, 420px) * .5 * 1.365 / 1.4); width: auto; /* tail frames are framed for h 1.365, the sitting cat for 1.4 */
+  transform: translate(-50%, -100%); mix-blend-mode: screen; will-change: transform, opacity;
+}
 .intro-pct { position: absolute; left: 50%; top: calc(52% + min(23vh, 210px) + 28px); transform: translateX(-50%); font-size: 12px; letter-spacing: .3em; color: #B9A9B5; }
 .intro-label { position: absolute; left: 56px; bottom: 44px; font-size: 12px; letter-spacing: .16em; color: #B9A9B5; }
 .intro-skip {
@@ -692,15 +713,20 @@ onBeforeUnmount(() => {
 /* phone with WebGL: the stairs and the cat stay behind as a fixed backdrop while the content scrolls over them */
 .cw.lite.gl { background: #0D090F; }
 .cw.lite.gl .layer-gl { display: block; position: fixed; inset: 0; z-index: 0; transition: opacity .5s; }
+/* the largest viewport height never changes when the address bar slides, so the canvas is never stretched */
+.cw.lite.gl .layer-gl { bottom: auto; height: 100vh; height: 100lvh; }
 .cw.lite.gl.covered .layer-gl { opacity: .25; }
 .cw.lite.gl .layer-gl::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(9,6,11,0) 0%, rgba(9,6,11,0) 30%, rgba(9,6,11,.6) 46%, rgba(9,6,11,.82) 100%);
+  background: linear-gradient(180deg, rgba(9,6,11,0) 0%, rgba(9,6,11,0) 34%, rgba(9,6,11,.6) 44%, rgba(9,6,11,.82) 100%); /* dark only below the cat */
 }
 .cw.lite.gl .layer-gl .stage, .cw.lite.gl .layer-fx .stage { position: absolute; inset: 0; height: 100%; }
-.cw.lite.gl .layer-fx { display: block; position: fixed; inset: 0; z-index: 7; } /* the loading veil covers the header too */
+.cw.lite.gl .layer-fx, .cw.lite.pending .layer-fx { display: block; position: fixed; inset: 0; z-index: 7; }
+.cw.lite.pending .layer-fx .stage { position: absolute; inset: 0; height: 100%; } /* the loading veil covers the header too */
 .cw.lite.gl .prog, .cw.lite.gl .cur, .cw.lite.gl .lite-cat { display: none; }
-.cw.lite.gl .sec-hero .stick { padding-top: 46vh; }
+.cw.lite:not(.gl):not(.pending) .intro-cat { display: none; } /* no WebGL: no intro */
+.cw.lite.gl .stick { padding-top: 38vh; padding-top: 38svh; }
+.cw.lite.gl .sec-hero .stick { padding-top: 40vh; padding-top: 40svh; }
 /* phone: every section starts on a fresh screen, the next one never peeks into the current */
 .cw.lite.gl .sec-hero { min-height: 100vh; min-height: 100svh; }
 .cw.lite.gl .sec-exp .stick, .cw.lite.gl .sec-skills .stick, .cw.lite.gl .sec-projects .stick { padding-bottom: 22vh; }
